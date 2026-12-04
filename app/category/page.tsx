@@ -1,7 +1,7 @@
-import { HtmlScreen } from "../components/html-screen";
-import { getScreenMarkup } from "../lib/screens";
+import { RestaurantScreen } from "../features/restaurant/components/restaurant-screen";
+import { getScreenMarkup } from "../features/restaurant/server/screen-markup";
 
 export default async function CategoryPage() {
   const markup = await getScreenMarkup("noodle_category_list_open");
-  return <HtmlScreen markup={markup} />;
+  return <RestaurantScreen markup={markup} />;
 }

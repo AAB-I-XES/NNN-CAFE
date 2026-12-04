@@ -1,0 +1,33 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/thank-you/layout,_N_T_/thank-you/page,_N_T_/thank-you"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/thank-you/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/c878f021d6a9dac6bee331f564c550d12adfdc334cb2bd56acaeb5df9a8b8821/$/thank-you",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/thank-you/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOODLE — Street-Crafted Kitchen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F2540A',
+        'success': '#1E6B3A',
+        'on-success': '#FFFFFF',
+        'light-primary': '#B83B00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D04500',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#994627',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF5EC',
+        'light-on-background': '#261813',
+        'light-surface': '#FAF5EC',
+        'light-on-surface': '#261813',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE2',
+        'light-surface-container': '#EDE4D6',
+        'light-surface-container-high': '#E6DBC9',
+        'light-surface-container-highest': '#DDD0BC',
+        'light-on-surface-variant': '#5A4138',
+        'light-outline': '#8E7066',
+        'light-outline-variant': '#D8C8B8',
+        'light-inverse-surface': '#261813',
+        'light-inverse-on-surface': '#FAF5EC',
+        'dark-primary': '#FFB59C',
+        'dark-on-primary': '#5C1A00',
+        'dark-primary-container': '#F85E1E',
+        'dark-on-primary-container': '#1D0400',
+        'dark-secondary': '#FFB59C',
+        'dark-on-secondary': '#5C1A00',
+        'dark-secondary-container': '#7A2F12',
+        'dark-on-secondary-container': '#FF9B78',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D100B',
+        'dark-on-background': '#F8DDD4',
+        'dark-surface': '#1D100B',
+        'dark-on-surface': '#F8DDD4',
+        'dark-surface-container-lowest': '#180B07',
+        'dark-surface-container-low': '#261813',
+        'dark-surface-container': '#2B1C17',
+        'dark-surface-container-high': '#362621',
+        'dark-surface-container-highest': '#42312B',
+        'dark-on-surface-variant': '#E3BFB3',
+        'dark-outline': '#AA8A7F',
+        'dark-outline-variant': '#5A4138',
+        'dark-inverse-surface': '#F8DDD4',
+        'dark-inverse-on-surface': '#261813',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"Lexend"', 'sans-serif'],
+        'body': ['"Lexend"', 'sans-serif'],
+        'label': ['"Lexend"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;family=Lexend:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-hero-in { animation: fadeSlideUp 0.55s cubic-bezier(0.2, 0, 0, 1) forwards; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <a href="#top" class="font-display text-headline-md uppercase text-brand-orange tracking-tight leading-none">
+        <span data-design-text-token="headline-md">NNN RESTAURANT</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../noodle-checkout-paywall/NoodleCheckoutPaywall.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+          <span id="header-cart-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2</span>
+        </a>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Nav Drawer -->
+    <nav id="mobile-nav" class="hidden bg-light-surface-container-low border-b border-light-outline-variant px-page-margin py-gutter-md">
+      <ul class="flex flex-col gap-gutter-sm">
+        <li><a href="#categories" class="block font-label text-label-lg text-light-on-surface hover:text-light-primary"><span data-design-text-token="label-lg">Categories &amp; Menu</span></a></li>
+        <li><a href="#popular" class="block font-label text-label-lg text-light-on-surface hover:text-light-primary"><span data-design-text-token="label-lg">Popular Dishes</span></a></li>
+        <li><a href="#story" class="block font-label text-label-lg text-light-on-surface hover:text-light-primary"><span data-design-text-token="label-lg">Our Kitchen</span></a></li>
+        <li><a href="../noodle-checkout-paywall/NoodleCheckoutPaywall.html" class="block font-label text-label-lg text-light-primary"><span data-design-text-token="label-lg">Go to Checkout</span></a></li>
+      </ul>
+    </nav>
+
+    <main id="top" class="flex-1 flex flex-col gap-section pb-24">
+
+      <!-- FIRST LAYOUT: Loading / Home Screen (Logo & Name Only) -->
+      <section class="min-h-[884px] px-page-margin py-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-lg animate-hero-in" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <!-- Restaurant Logo Emblem -->
+        <div class="w-20 h-20 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[40px]" aria-hidden="true">ramen_dining</span>
+        </div>
+
+        <!-- Restaurant Name -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-brand-orange tracking-tight leading-none text-balance">NNN RESTAURANT</h1>
+
+        <!-- Scroll Cue to Categories Below -->
+        <a href="#categories" class="mt-gutter-xl inline-flex flex-col items-center gap-gutter-xs text-light-primary hover:text-light-primary-container">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_downward</span>
+        </a>
+      </section>
+
+      <!-- SECOND LAYOUT: Categories & Expandable Lists -->
+      <section id="categories" class="px-page-margin flex flex-col gap-gutter-md">
+        <div class="flex flex-col items-center gap-gutter-xs text-center">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-brand-orange">CATEGORIES</h2>
+          <span class="material-symbols-outlined text-brand-orange text-[20px]" aria-hidden="true">arrow_downward</span>
+        </div>
+
+        <!-- Expandable Category Accordions (list opens directly below on tap) -->
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-sm">
+
+          <!-- Category 1: Main Menu -->
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden group">
+            <summary class="relative h-20 cursor-pointer list-none overflow-hidden flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzBUu4XWu7HrEE3R_PDWpgNMP7WcjdJBcaPcwQ_z6QUByoflb81zv9ZlA2H-MENHnhfKl3YZXMJvVj2c4TUemCxBnH61yvrrUjS0I8DSN9zpR-wEYmWO4qW4wK3LXnQ-P5LGd8cWcftvX-cHZ3lnAls-kC2CK96EWvefdtS7-DcQRJZ0kq2p2KSnIC1ZT6W3j8rpFp5mkMdKgniNHQmQgg6clWidq8T2Ji2pMKAjORRB08bHT3kHo3" alt="Main Menu" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-light-inverse-surface/45"></div>
+              <div class="relative z-10 flex items-center gap-gutter-sm">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-light-inverse-on-surface">Main Menu</span>
+                <span class="material-symbols-outlined text-light-inverse-on-surface transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </div>
+            </summary>
+            <div class="p-gutter-md bg-light-surface flex flex-col gap-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cheese Corn Dog</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">150g · 350 kcal</p>
+                </div>
+                <button type="button" onclick="addToCart(&#39;Cheese Corn Dog&#39;, 6.50)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$6.50 +</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between py-gutter-xs">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Shrimp Dumplings (4 pcs)</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">250g · 450 kcal</p>
+                </div>
+                <button type="button" onclick="addToCart(&#39;Shrimp Dumplings&#39;, 9.90)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$9.90 +</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Category 2: Noodles -->
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden group">
+            <summary class="relative h-20 cursor-pointer list-none overflow-hidden flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbkJWCISMiwAUHa4zzAmb2zHcVafetwv4Tbl0FWQm_i23yUw_zxOxcuQ0ujzgdvpSlTEjoEE9Gn55WNjNwqPmkxjyNzCy_Z4fAUS6I4Ss6tnwWPk9Hu_0L7xD3HtcPhjbLcvgQviIo-raw1QU3nwtmY-QbBFao56geAW1pTaRnR8TJ50OUxX4Lv_WlZeuIF5HofxlJTEgix2xs0GShr1GFQDmYzwhsEaL1k8e2Pnkt8PFTk9I" alt="Noodles" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-light-inverse-surface/45"></div>
+              <div class="relative z-10 flex items-center gap-gutter-sm">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-light-inverse-on-surface">Noodles</span>
+                <span class="material-symbols-outlined text-light-inverse-on-surface transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </div>
+            </summary>
+            <div class="p-gutter-md bg-light-surface flex flex-col gap-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Spicy Veggie Noodles</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">350g · 400 kcal</p>
+                </div>
+                <button type="button" onclick="addToCart(&#39;Spicy Veggie Noodles&#39;, 11.50)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$11.50 +</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between py-gutter-xs">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Gochujang Squid Noodles</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">350g · 550 kcal</p>
+                </div>
+                <button type="button" onclick="addToCart(&#39;Gochujang Squid Noodles&#39;, 12.90)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$12.90 +</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Category 3: Desserts -->
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden group">
+            <summary class="relative h-20 cursor-pointer list-none overflow-hidden flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmggstXLKdD1pd1HOnw4TuGvULN3QzaWTbHMuVLwsgnrYTd4eY28wFJPyB6Kn5t8Ak88ct4W2Y9Zdxzf0xiRoEh8SEtX_NCkaOw7HRk9zNbHpr-OCFoLS7T8JOjnbP-ADExXYbIwWNZQLYwPdRZoFK42zmnNH50lrJG0WTUE-4nPKaRrpRTNrTJlbp2Wv2qnyzl-MdnXaqHL3x70_4i1nCNSuUrJJm_eLbsh4PKQZ2rq0hTPFgeA" alt="Desserts" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-light-inverse-surface/45"></div>
+              <div class="relative z-10 flex items-center gap-gutter-sm">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-light-inverse-on-surface">Desserts</span>
+                <span class="material-symbols-outlined text-light-inverse-on-surface transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </div>
+            </summary>
+            <div class="p-gutter-md bg-light-surface flex flex-col gap-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between py-gutter-xs">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Strawberry Cream Cake</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">140g · 320 kcal</p>
+                </div>
+                <button type="button" onclick="addToCart(&#39;Strawberry Cream Cake&#39;, 5.90)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$5.90 +</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Category 4: Drinks -->
+          <details class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden group">
+            <summary class="relative h-20 cursor-pointer list-none overflow-hidden flex items-center justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm_oZ2ffaih8IsYKYHztb-7RQTSyW_Tyz_AVDyCwgEetxxG8kgVy-3bBmVPHSsEx0vXZtpAFv5uOj58UVSocYSfyiFvIW2sHwOY-UiRQxaGBA4Gjsz32yPvi_x-H0cUWXPfbHkLHHmqkbeiWu5QXnrc05ACbBeUWydmtzGi4ePLRRyKXub-lDnkRNE5NpZxxzU4IrirgXI9QK_1Khi-zk8qR6g06oGFBsG5JZF5raUchbNAgo" alt="Drinks" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-light-inverse-surface/45"></div>
+              <div class="relative z-10 flex items-center gap-gutter-sm">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-light-inverse-on-surface">Drinks</span>
+                <span class="material-symbols-outlined text-light-inverse-on-surface transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </div>
+            </summary>
+            <div class="p-gutter-md bg-light-surface flex flex-col gap-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between py-gutter-xs">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sparkling Yuzu Lemonade</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">400ml · 110 kcal</p>
+                </div>
+                <button type="button" onclick="addToCart(&#39;Sparkling Yuzu Lemonade&#39;, 4.50)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">$4.50 +</span>
+                </button>
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- POPULAR! Grid -->
+      <section id="popular" class="px-page-margin flex flex-col gap-gutter-md">
+        <div class="border-y border-light-outline-variant py-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-brand-orange">POPULAR!</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-brand-orange">POPULAR!</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Dish 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVqUJ0DXPImgxPJc9Ui2SLcBQuC3IPtO3TreoK54DmtPU55WWJA1sHTFXozOKj8skxED-PLGCG7vQS_74dEZ44PZeFDbmtEWSv-AKdCcr9LGi7rSmZQWKC7EitGJZGV8JMAN6UmvaSSSThOV73srs8hmuof9R7Zoe1i1ZSrDGRxKMYo5aiO3pHfR4OHLwzdkHwUO_LFH-mO0AlHpqDKzihPoe4d6cvwz0xTiSuyNY_LxUVzikg" alt="Cheese Corn Dog" class="w-full h-full object-cover">
+                <button type="button" aria-label="Favorite Cheese Corn Dog" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Cheese Corn Dog</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mozzarella, golden crust, spicy mayo dip.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline tabular-nums">150g · 350 kcal</span>
+              </div>
+            </div>
+            <footer class="p-gutter-sm pt-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">$6.50</span>
+                <span class="material-symbols-outlined text-success text-[16px]" aria-hidden="true">eco</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Cheese Corn Dog&#39;, 6.50)" class="w-full py-gutter-sm px-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Dish 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrALrU_lJavXZi9BfPB4NUWmkBXxYzjkr0daAEg5lHWfqoVYL1tevTSdp0UAgT3cXpfTNylk1dxjYhhrMZfRPelkT0ituHVfvI0SEI7-OuIYeZTWFHEKZaaOaAaGRMxQOiWnDZKqodJLlR8GDJmH20GOlaVMF6scF8vKDT16sy5kXWAG47fO_GAAUklLFcAjqhGMOeEGMfsVK0K56q-6_vMNjLCmSwglgJZgB4MbyufSnnJIEvTETixmlV5TYUYW" alt="Spicy Veggie Noodles" class="w-full h-full object-cover">
+                <button type="button" aria-label="Favorite Spicy Veggie Noodles" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Spicy Veggie Noodles</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Wok noodles, bell pepper, broccoli, chili glaze.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline tabular-nums">350g · 400 kcal</span>
+              </div>
+            </div>
+            <footer class="p-gutter-sm pt-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">$11.50</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-success text-[16px]" aria-hidden="true">eco</span>
+                  <span class="material-symbols-outlined text-light-error text-[16px]" aria-hidden="true">local_fire_department</span>
+                </div>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Spicy Veggie Noodles&#39;, 11.50)" class="w-full py-gutter-sm px-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Dish 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjyKtbC-_rgoodiU2DckFL0IVuTyC1-Vrjg38XJFTxy-F8Hkwa0IakL0vISie0CZo9IIBVOS6pgZJ7bhrE5Q37fI9q6FrsWNWPlsFT8KIlZpRTH_FBCDCxq0XqN3kYQBi8f0uGNeLoyiF6tbKQu6SEsZR6ZKx3rNMdzY04C5r21IixCiU7zdvnlU-TCK8T8B30z-OsKaRvMnFO-YNvzqk-5YW0nHh27UXHuE3E-eeEBW7sW75k6QrVqQ" alt="Shrimp Dumplings" class="w-full h-full object-cover">
+                <button type="button" aria-label="Favorite Shrimp Dumplings" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Shrimp Dumplings (4 pcs)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Juicy shrimp, garlic chives, teriyaki or chili dip.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline tabular-nums">250g · 450 kcal</span>
+              </div>
+            </div>
+            <footer class="p-gutter-sm pt-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">$9.90</span>
+                <span class="material-symbols-outlined text-light-error text-[16px]" aria-hidden="true">local_fire_department</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Shrimp Dumplings&#39;, 9.90)" class="w-full py-gutter-sm px-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Dish 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC74l8WWx0jiuZb_k3LoUfaXKdhff0JnH2N6xrcnXNeUjahkXfqcWcPssQtb8TxKeTFu-L3tHmbRIhx8GXRrjqDd30HoncasnkBZWZ5Oibg6QEaKBcJ5J5_C0iMmW1HYIYKRYF7EhOCV8tEjtfy_CLqyzs_Z5RNbO52qLsZeSg74hfIcMGcpZnMQilMTCobAIoQRJO7VlGzQNlodYHR_orcsErbxGzXdTvuwHtwkuycl9DhVbitb3_eTexE7pk" alt="Gochujang Squid Noodles" class="w-full h-full object-cover">
+                <button type="button" aria-label="Favorite Gochujang Squid Noodles" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-snug">Gochujang Squid Noodles</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tender squid, gochujang sauce, toasted sesame.</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline tabular-nums">350g · 550 kcal</span>
+              </div>
+            </div>
+            <footer class="p-gutter-sm pt-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">$12.90</span>
+                <span class="material-symbols-outlined text-light-error text-[16px]" aria-hidden="true">local_fire_department</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Gochujang Squid Noodles&#39;, 12.90)" class="w-full py-gutter-sm px-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to cart</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- THIRD LAYOUT: Brand Story, Cafe Interior, Reviews & Newsletter -->
+      <section id="story" class="px-page-margin flex flex-col gap-gutter-lg">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-brand-orange leading-tight text-balance">
+          FOOD IS A WAY TO ENJOY LIFE
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Our kitchen brings together warm hospitality and bold street-food craft. Whether you dine in at our downtown counter or order hot noodles straight to your couch, every bowl is cooked to order.
+        </p>
+
+        <div class="rounded-md overflow-hidden border border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXYZ5NyRgeBqdKhgy7lWG6lbh4HTVECvkHuRrM9ysdBkz_9FeUfX6U7t_OdZCGUtYVOBdq-CoUwS0rlQoR5JpC5FzEXcDzlGzLI43qjOY7rsIeuT6lVjwG5MCafad_mHaik3ZBdB3F6AbiIUnWaEzX3iPcnE9yjHxpGzqSZOEl4EH49SVZW22HxchSUWlfhKncGXqE0EIBMrYB2qWWoigV4nStnzVgbhR20MyyIqIdfpECJRZoYDMg" alt="NOODLE cafe interior with warm terracotta counter" class="w-full h-52 object-cover">
+        </div>
+
+        <!-- Reviews Grid -->
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center text-brand-orange" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Spotless &amp; Cozy</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Super clean kitchen and fast delivery. The corn dogs arrived piping hot.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">@Mia</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center text-brand-orange" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Definitely Coming Back</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Great vibes, bold spice levels, and super friendly staff.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">@Max</span>
+          </article>
+        </div>
+
+        <!-- 10% Discount Signup -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-brand-orange leading-tight">
+            LEAVE YOUR CONTACTS &amp; GET 10% OFF
+          </h3>
+          <form onsubmit="event.preventDefault(); document.getElementById(&#39;promo-toast&#39;).classList.remove(&#39;hidden&#39;);" class="flex flex-col gap-gutter-sm">
+            <input type="email" required placeholder="E-MAIL" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button type="submit" class="w-full py-gutter-sm px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Claim 10% Discount</span>
+            </button>
+            <p id="promo-toast" class="hidden font-body text-body-sm text-success">
+              Code NOODLE10 unlocked for your order.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Burnt-Orange Footer -->
+      <footer class="bg-light-primary text-light-on-primary px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="#categories" data-design-text-token="label-lg" class="font-label text-label-lg">Menu</a>
+            <a href="#popular" data-design-text-token="label-lg" class="font-label text-label-lg">Promos</a>
+            <a href="#story" data-design-text-token="label-lg" class="font-label text-label-lg">About Us</a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-right">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Mon – Sun</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">10:00 – 22:00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">+1 (415) 893-4657</span>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- Sticky Bottom Order Dock -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-low border-t border-light-outline-variant px-page-margin py-gutter-md">
+      <a href="../noodle-checkout-paywall/NoodleCheckoutPaywall.html" class="w-full py-gutter-md px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container flex items-center justify-between transition-colors duration-state-change">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span id="dock-cart-label" data-design-text-token="label-lg" class="font-label text-label-lg">View Order (2 items)</span>
+        </div>
+        <span id="dock-cart-total" data-design-text-token="title-md" class="font-title text-title-md tabular-nums">$18.00</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    let cartCount = 2;
+    let cartTotal = 18.00;
+    function addToCart(name, price) {
+      cartCount += 1;
+      cartTotal += price;
+      document.getElementById('header-cart-count').textContent = String(cartCount);
+      document.getElementById('dock-cart-label').textContent = 'View Order (' + cartCount + ' items)';
+      document.getElementById('dock-cart-total').textContent = '$' + cartTotal.toFixed(2);
+    }
+  </script>
+
+
+</body></html>

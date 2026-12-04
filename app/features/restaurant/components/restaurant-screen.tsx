@@ -113,11 +113,13 @@ function updateCheckout(cart: CartItem[]) {
     totalsSection.append(subtotal, total);
   }
 
-  document
-    .querySelector<HTMLAnchorElement>('[data-component-id="button-primary"]')
-    ?.querySelector("span:last-child")?.replaceChildren(
-      document.createTextNode(`Pay ${formatRupees(cartTotal(cart))}`),
-    );
+  if (window.location.pathname === "/checkout") {
+    document
+      .querySelector<HTMLAnchorElement>('[data-component-id="button-primary"]')
+      ?.querySelector("span:last-child")?.replaceChildren(
+        document.createTextNode(`Pay ${formatRupees(cartTotal(cart))}`),
+      );
+  }
 }
 
 function createItemRow(item: MenuItem) {
@@ -216,6 +218,21 @@ export function RestaurantScreen({ markup }: HtmlScreenProps) {
     screenRef.current
       ?.querySelectorAll<HTMLElement>('[data-component-id="accordion-group"]')
       .forEach((group) => {
+        const existingMenu = group.nextElementSibling;
+        if (
+          existingMenu instanceof HTMLElement &&
+          existingMenu.matches("[data-category-menu]")
+        ) {
+          categoryGroups.push({
+            group,
+            menu: existingMenu,
+            buttons: Array.from(
+              group.querySelectorAll<HTMLButtonElement>("[data-category-select]"),
+            ),
+          });
+          return;
+        }
+
         const buttons = menuSections.map((section) => {
           const button = document.createElement("button");
           button.type = "button";
@@ -374,7 +391,7 @@ export function RestaurantScreen({ markup }: HtmlScreenProps) {
   return (
     <div
       ref={screenRef}
-      className="min-h-screen bg-light-surface text-light-on-surface font-body antialiased"
+      className="restaurant-screen min-h-screen bg-light-surface text-light-on-surface font-body antialiased"
       dangerouslySetInnerHTML={{ __html: markup }}
     />
   );

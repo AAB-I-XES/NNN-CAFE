@@ -1,11 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getSupabaseConfig } from "./app/lib/supabase/config";
 import type { Database } from "./app/lib/supabase/database.types";
 
 export async function proxy(request: NextRequest) {
-  const { url, anonKey } = getSupabaseConfig();
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   let response = NextResponse.next({ request });
+
+  if (!url || !anonKey) {
+    return response;
+  }
 
   const supabase = createServerClient<Database>(url, anonKey, {
     cookies: {

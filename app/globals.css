@@ -1687,3 +1687,36 @@ body {
     color: var(--nnn-maroon);
   }
 }
+
+.restaurant-screen .hero-curved-loop {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 22rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.restaurant-screen .hero-curved-loop .curved-loop-jacket {
+  min-height: 0;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .restaurant-screen .hero-curved-loop {
+    width: clamp(25rem, 44vw, 40rem);
+  }
+}
+
+.restaurant-screen .hero-rotating-word {
+  display: inline-flex;
+  vertical-align: baseline;
+  margin-left: 0.12em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+

@@ -1,13 +1,43 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Component,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { menuSections, type MenuItem } from "../../menu/menu-data";
+import CurvedLoop from "./CurvedLoop";
+import RotatingText from "./RotatingText";
 
 const ModelViewer = dynamic(() => import("./model-viewer"), { ssr: false });
+
+class ModelErrorBoundary extends Component<
+  { children: ReactNode; onError?: () => void },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.error("3D model viewer failed to load:", error);
+    this.props.onError?.();
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 type HtmlScreenProps = {
   markup: string;
@@ -270,6 +300,7 @@ export function RestaurantScreen({
   const introLoaderRef = useRef<HTMLDivElement>(null);
   const modelReadyRef = useRef(false);
   const [heroSection, setHeroSection] = useState<HTMLElement | null>(null);
+  const [taglineElement, setTaglineElement] = useState<HTMLElement | null>(null);
   const [introVisible, setIntroVisible] = useState(isHomePage);
   const [modelReady, setModelReady] = useState(false);
   const [cartCount, setCartCount] = useState(0);
@@ -447,6 +478,14 @@ export function RestaurantScreen({
     if (isHomePage && hero) {
       const heading = hero.querySelector<HTMLElement>("h1");
       if (heading) splitHeadingIntoLetters(heading);
+      const tagline = hero.querySelector<HTMLElement>(".hero-tagline");
+      if (tagline) {
+        if (!tagline.dataset.rotatingReady) {
+          tagline.replaceChildren();
+          tagline.dataset.rotatingReady = "true";
+        }
+        setTaglineElement(tagline);
+      }
       setHeroSection(hero);
     }
 
@@ -762,6 +801,23 @@ export function RestaurantScreen({
                   </a>
                 </div>
               </nav>
+              <div className="hero-curved-loop">
+                <CurvedLoop
+                  marqueeText="STREET NOODLES"
+                  shape="circle"
+                  speed={1.5}
+                  direction="right"
+                  fontSize={225}
+                  fontWeight={700}
+                  letterSpacing={8}
+                  separator="✦"
+                  color="#fffaf1"
+                  separatorColor="#efbd4c"
+                  interactive={true}
+                  pauseOnHover={true}
+                  className="font-display"
+                />
+              </div>
               <div
                 className="hero-model-wrap"
                 aria-label="Interactive 3D bowl with floating dumpling, ketchup bottle, donut, noodle nest, spring roll, and mushroom."
@@ -774,28 +830,53 @@ export function RestaurantScreen({
                     DRAG TO ROTATE
                   </span>
                 </span>
-                <ModelViewer
-                  url="/THIRD/BOWL/scene.gltf"
-                  focusName="Object_4"
-                  width={400}
-                  height={400}
-                  environment="studio"
-                  intro="none"
-                  autoRotate
-                  autoRotateSpeed={0.42}
-                  autoRotateDelay={0.7}
-                  scrollOnlyOnDesktop
-                  float={0.72}
-                  fit={0.95}
-                  hoverTilt={0.45}
-                  startAngle={-5}
-                  tilt={10}
-                  style={{ width: "100%", height: "100%" }}
-                  onModelLoaded={handleModelLoaded}
-                />
+                <ModelErrorBoundary onError={handleModelLoaded}>
+                  <ModelViewer
+                    url="/THIRD/BOWL/scene.gltf"
+                    focusName="Object_4"
+                    width={400}
+                    height={400}
+                    environment="studio"
+                    intro="none"
+                    autoRotate
+                    autoRotateSpeed={0.42}
+                    autoRotateDelay={0.7}
+                    scrollOnlyOnDesktop
+                    float={0.72}
+                    fit={0.95}
+                    hoverTilt={0.45}
+                    startAngle={-5}
+                    tilt={10}
+                    style={{ width: "100%", height: "100%" }}
+                    onModelLoaded={handleModelLoaded}
+                  />
+                </ModelErrorBoundary>
               </div>
             </>,
             heroSection,
+          )
+        : null}
+      {taglineElement
+        ? createPortal(
+            <>
+              Street-crafted{" "}
+              <RotatingText
+                texts={["noodles.", "momos.", "biryani.", "curries.", "thali."]}
+                effect="slide"
+                direction="up"
+                highlight={true}
+                highlightColor="#efbd4c"
+                staggerFrom="last"
+                staggerDuration={0.025}
+                splitLevelClassName="overflow-hidden pb-0.5"
+                mainClassName="hero-rotating-word"
+                rotationInterval={2200}
+                pauseOnHover={true}
+              />
+              <br />
+              Big comfort. Bold flavor.
+            </>,
+            taglineElement,
           )
         : null}
     </>

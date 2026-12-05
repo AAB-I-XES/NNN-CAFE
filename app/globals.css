@@ -104,56 +104,12 @@ body {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background:
-    linear-gradient(
-      115deg,
-      transparent 0 17%,
-      rgb(255 255 255 / 3%) 17% 25%,
-      transparent 25% 60%,
-      rgb(0 0 0 / 4%) 60% 68%,
-      transparent 68%
-    ),
-    radial-gradient(ellipse at 50% 72%, rgb(255 111 53 / 38%), transparent 48%),
-    var(--nnn-maroon, #5e1628);
-  color: var(--nnn-paper, #fffaf1);
-}
-
-.intro-loader__wordmark {
-  position: absolute;
-  top: 48%;
-  left: 50%;
-  width: max-content;
-  margin: 0;
-  transform: translate(-50%, -50%);
-  color: var(--nnn-paper, #fffaf1);
-  font-family: "norman-variable", "Oswald", sans-serif;
-  font-size: clamp(8rem, 36vw, 38rem);
-  font-weight: 700;
-  letter-spacing: -0.08em;
-  line-height: 0.76;
-  white-space: nowrap;
-}
-
-.intro-loader__wordmark span {
-  display: inline-block;
-  transform-origin: 50% 100%;
-}
-
-.intro-loader__wordmark span:first-child {
-  transform: translateY(0.1em) rotate(-8deg);
-}
-
-.intro-loader__wordmark span:nth-child(2) {
-  transform: translateY(-0.035em);
-}
-
-.intro-loader__wordmark span:last-child {
-  transform: translateY(0.1em) rotate(8deg);
+  background: #fffaf1;
+  color: var(--nnn-maroon, #5e1628);
 }
 
 .intro-loader__content {
   position: relative;
-  z-index: 1;
   display: grid;
   justify-items: center;
   width: min(80vw, 22rem);
@@ -166,53 +122,42 @@ body {
   overflow: visible;
 }
 
-.intro-loader__bowl {
-  fill: var(--nnn-paper, #fffaf1);
-  stroke: var(--nnn-gold, #efbd4c);
-  stroke-width: 3;
+.intro-loader__pan {
+  fill: var(--nnn-ink, #241713);
 }
 
-.intro-loader__rim,
-.intro-loader__noodles {
+.intro-loader__handle {
   fill: none;
-  stroke: var(--nnn-maroon, #5e1628);
-  stroke-width: 4;
+  stroke: var(--nnn-ink, #241713);
+  stroke-width: 11;
   stroke-linecap: round;
-}
-
-.intro-loader__noodles {
-  stroke: var(--nnn-gold, #efbd4c);
-  stroke-width: 5;
 }
 
 .intro-loader__accent {
   fill: none;
-  stroke: var(--nnn-gold, #efbd4c);
+  stroke: #f2540a;
   stroke-width: 8;
   stroke-linecap: round;
 }
 
 .intro-loader__steam {
   fill: none;
-  stroke: var(--nnn-paper, #fffaf1);
+  stroke: var(--nnn-maroon, #5e1628);
   stroke-width: 4;
   stroke-linecap: round;
-  opacity: 0.42;
+  opacity: 0.45;
 }
 
 .intro-loader__brand {
-  margin: 1rem 0 0;
-  color: var(--nnn-paper, #fffaf1);
-  font-family: "norman-variable", "Oswald", sans-serif;
-  font-size: clamp(3.5rem, 15vw, 6rem);
-  font-weight: 700;
-  letter-spacing: -0.08em;
-  line-height: 0.8;
+  margin: 1.2rem 0 0;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
 }
 
 .intro-loader__caption {
-  margin: 0.75rem 0 1.5rem;
-  color: var(--nnn-paper, #fffaf1);
+  margin: 0.25rem 0 1.5rem;
+  color: var(--nnn-ink, #241713);
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -220,18 +165,19 @@ body {
 
 .intro-loader__track {
   width: min(64vw, 14rem);
-  height: 0.35rem;
+  height: 0.2rem;
   overflow: hidden;
   border-radius: 999px;
-  background: rgb(255 250 241 / 22%);
+  background: rgb(94 22 40 / 14%);
 }
 
 .intro-loader__fill {
   display: block;
-  width: 35%;
+  width: 100%;
   height: 100%;
-  background: var(--nnn-gold, #efbd4c);
-  will-change: transform;
+  transform: scaleX(0.04);
+  transform-origin: left center;
+  background: #f2540a;
 }
 
 .hero-letter-arc {
@@ -1055,6 +1001,45 @@ body {
   width: min(100%, 28rem);
   height: clamp(15rem, 72vw, 23rem);
   isolation: isolate;
+}
+
+.restaurant-screen .hero-model-hint {
+  position: absolute;
+  z-index: 3;
+  top: 15%;
+  right: 7%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(94 22 40 / 18%);
+  border-radius: 999px;
+  background: rgb(255 250 247 / 92%);
+  box-shadow: 0 0.5rem 1.5rem rgb(35 13 17 / 16%);
+  color: var(--nnn-maroon);
+  font-family: "Source Code Pro", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.restaurant-screen .hero-model-hint-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .restaurant-screen .hero-model-hint {
+    top: auto;
+    right: 50%;
+    bottom: -1.75rem;
+    transform: translateX(50%);
+  }
+
+  .restaurant-screen .hero-model-hint-desktop {
+    display: none;
+  }
+
+  .restaurant-screen .hero-model-hint-mobile {
+    display: inline;
+  }
 }
 
 .restaurant-screen .hero-ui-islands {

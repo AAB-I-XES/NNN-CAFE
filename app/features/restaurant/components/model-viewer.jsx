@@ -24,7 +24,7 @@ import * as THREE from "three";
 
 const FOV = 30;
 const INTRO_SECONDS = 1.3;
-const DRAG_SPEED = 0.0065;
+const DRAG_SPEED = 0.01;
 const PITCH_LIMIT = (65 * Math.PI) / 180;
 
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
@@ -58,6 +58,20 @@ const decorationPaths = [
     rotation: [0.2, 0.3, -0.2],
     turn: [-0.5, 0.6, -0.35],
     scale: 0.14,
+  },
+  {
+    position: [0, 1.24, 0.35],
+    drift: [0.12, 0.24, -0.12],
+    rotation: [0.1, -0.2, 0.35],
+    turn: [0.35, 0.5, -0.45],
+    scale: 0.16,
+  },
+  {
+    position: [0.08, -1.22, 0.35],
+    drift: [-0.12, -0.24, 0.1],
+    rotation: [-0.1, 0.2, -0.25],
+    turn: [-0.3, -0.45, 0.4],
+    scale: 0.16,
   },
 ];
 
@@ -96,7 +110,7 @@ const ObjModel = ({ url, children }) => {
 };
 
 const Dumpling = () => (
-  <group scale={0.36}>
+  <group scale={0.46}>
     <mesh position={[0, 0.08, 0]} scale={[1.1, 0.7, 0.95]} castShadow>
       <sphereGeometry args={[0.62, 20, 16]} />
       <meshStandardMaterial color="#f4d8ac" roughness={0.78} />
@@ -120,7 +134,7 @@ const Dumpling = () => (
 );
 
 const Chili = () => (
-  <group scale={0.45} rotation={[0, 0, -0.45]}>
+  <group scale={0.6} rotation={[0, 0, -0.45]}>
     <mesh castShadow>
       <capsuleGeometry args={[0.16, 0.9, 6, 12]} />
       <meshStandardMaterial color="#e84632" roughness={0.4} />
@@ -133,7 +147,7 @@ const Chili = () => (
 );
 
 const TinyBowl = () => (
-  <group scale={0.48}>
+  <group scale={0.58}>
     <mesh position={[0, -0.06, 0]} castShadow>
       <cylinderGeometry args={[0.32, 0.22, 0.25, 24, 1, true]} />
       <meshStandardMaterial
@@ -164,7 +178,7 @@ const TinyBowl = () => (
 );
 
 const NoodleNest = () => (
-  <group scale={0.4} rotation={[0.15, 0.2, -0.1]}>
+  <group scale={0.52} rotation={[0.15, 0.2, -0.1]}>
     <mesh position={[0, -0.08, 0]} scale={[1, 0.3, 1]}>
       <sphereGeometry args={[0.42, 18, 12]} />
       <meshStandardMaterial color="#d99542" roughness={0.7} />
@@ -182,6 +196,32 @@ const NoodleNest = () => (
     <mesh position={[0.1, 0.09, 0.02]}>
       <sphereGeometry args={[0.09, 12, 8]} />
       <meshStandardMaterial color="#7a9c45" roughness={0.6} />
+    </mesh>
+  </group>
+);
+
+const SpringRoll = () => (
+  <group scale={0.52} rotation={[0.1, 0.2, -0.75]}>
+    <mesh castShadow>
+      <capsuleGeometry args={[0.15, 0.72, 6, 12]} />
+      <meshStandardMaterial color="#d89a47" roughness={0.66} />
+    </mesh>
+    <mesh position={[0, 0.42, 0]} scale={[0.8, 0.38, 0.8]}>
+      <sphereGeometry args={[0.17, 12, 8]} />
+      <meshStandardMaterial color="#63843a" roughness={0.7} />
+    </mesh>
+  </group>
+);
+
+const Mushroom = () => (
+  <group scale={0.48}>
+    <mesh position={[0, 0.12, 0]} scale={[1, 0.48, 1]} castShadow>
+      <sphereGeometry args={[0.48, 18, 14]} />
+      <meshStandardMaterial color="#9b5b39" roughness={0.62} />
+    </mesh>
+    <mesh position={[0, -0.17, 0]} scale={[0.72, 0.75, 0.72]} castShadow>
+      <cylinderGeometry args={[0.13, 0.19, 0.46, 16]} />
+      <meshStandardMaterial color="#f0d7b2" roughness={0.75} />
     </mesh>
   </group>
 );
@@ -258,6 +298,8 @@ const Stage = ({
       pitch: toRadians(settings.tilt),
       yawVelocity: 0,
       pitchVelocity: 0,
+      pointerX: 0,
+      pointerY: 0,
       zoom: 1,
       zoomGoal: 1,
       tiltX: 0,
@@ -294,6 +336,11 @@ const Stage = ({
         y: event.clientY,
         t: event.timeStamp,
       });
+      if (settings.scrollOnlyOnDesktop) {
+        motion.idle = 0;
+        wake();
+        return;
+      }
       if (pointers.size === 2 && settings.zoom) {
         const [a, b] = [...pointers.values()];
         pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
@@ -320,8 +367,14 @@ const Stage = ({
       if (event.pointerType === "mouse" || event.pointerType === "pen") {
         const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-        motion.tiltGoalX = ny * settings.hoverTilt * 0.6;
-        motion.tiltGoalY = nx * settings.hoverTilt;
+        motion.pointerX = nx;
+        motion.pointerY = ny;
+        motion.tiltGoalX = settings.scrollOnlyOnDesktop
+          ? 0
+          : ny * settings.hoverTilt * 0.6;
+        motion.tiltGoalY = settings.scrollOnlyOnDesktop
+          ? 0
+          : nx * settings.hoverTilt;
       }
       const last = pointers.get(event.pointerId);
       if (last) {
@@ -375,6 +428,8 @@ const Stage = ({
     };
 
     const onLeave = () => {
+      motion.pointerX = 0;
+      motion.pointerY = 0;
       motion.tiltGoalX = 0;
       motion.tiltGoalY = 0;
       wake();
@@ -395,7 +450,7 @@ const Stage = ({
 
     const onDoubleClick = () => {
       const settings = settingsRef.current;
-      if (!settings.resetOnDoubleClick) return;
+      if (settings.scrollOnlyOnDesktop || !settings.resetOnDoubleClick) return;
       const turns = Math.round(
         (motion.yaw - toRadians(settings.startAngle)) / (Math.PI * 2),
       );
@@ -451,6 +506,7 @@ const Stage = ({
     motion.idle += dt;
     const scrollProgress = scrollProgressRef.current.progress;
     const reduce = settings.reducedMotion;
+    const desktopScrollOnly = settings.scrollOnlyOnDesktop;
     if (motion.intro < 1) {
       motion.intro = reduce
         ? 1
@@ -487,6 +543,7 @@ const Stage = ({
 
     const spinning =
       settings.autoRotate &&
+      !desktopScrollOnly &&
       !reduce &&
       !motion.dragging &&
       motion.idle > settings.autoRotateDelay;
@@ -525,23 +582,47 @@ const Stage = ({
     decorations.children.forEach((decoration, index) => {
       const path = decorationPaths[index];
       if (!path) return;
+      const phase = motion.clock * (1.2 + index * 0.17) + index;
       const bob = reduce
         ? 0
-        : Math.sin(motion.clock * (1.2 + index * 0.17) + index) *
+        : Math.sin(phase) *
           settings.float *
-          0.12;
+          (desktopScrollOnly ? 0.34 : 0.12);
+      const pointerReach = desktopScrollOnly ? 0.08 + index * 0.018 : 0;
+      const sway = desktopScrollOnly && !reduce
+        ? Math.cos(phase * 0.7) * (0.08 + index * 0.012)
+        : 0;
+      const independentSpin = desktopScrollOnly && !reduce
+        ? motion.clock * (index % 2 === 0 ? 0.52 : -0.61)
+        : 0;
+      const wobble = desktopScrollOnly && !reduce
+        ? Math.sin(phase * 0.8) * (0.12 + index * 0.025)
+        : 0;
       decoration.position.set(
-        path.position[0] + path.drift[0] * scrollProgress,
-        path.position[1] + path.drift[1] * scrollProgress + bob,
+        path.position[0] +
+          path.drift[0] * scrollProgress +
+          motion.pointerX * pointerReach,
+        path.position[1] +
+          path.drift[1] * scrollProgress +
+          bob +
+          sway +
+          motion.pointerY * pointerReach,
         path.position[2] + path.drift[2] * scrollProgress,
       );
       decoration.rotation.set(
-        path.rotation[0] + path.turn[0] * scrollProgress,
-        path.rotation[1] + path.turn[1] * scrollProgress,
-        path.rotation[2] + path.turn[2] * scrollProgress,
+        path.rotation[0] + path.turn[0] * scrollProgress + wobble,
+        path.rotation[1] +
+          path.turn[1] * scrollProgress +
+          independentSpin +
+          motion.pointerX * pointerReach,
+        path.rotation[2] +
+          path.turn[2] * scrollProgress +
+          Math.cos(phase) * wobble,
       );
       decoration.scale.setScalar(
-        1 + Math.sin(scrollProgress * Math.PI) * path.scale,
+        1 +
+          Math.sin(scrollProgress * Math.PI) * path.scale +
+          (desktopScrollOnly && !reduce ? Math.sin(phase) * 0.04 : 0),
       );
     });
     const rise =
@@ -554,10 +635,26 @@ const Stage = ({
           ? (1 - eased) * -0.5
           : 0;
     const bob = reduce ? 0 : Math.sin(motion.clock * 1.3) * settings.float * 0.06;
-    floatGroup.position.y = rise + bob;
+    floatGroup.position.y = rise + (desktopScrollOnly ? 0 : bob);
     floatGroup.scale.setScalar(grow);
-    tiltGroup.rotation.set(motion.tiltX, motion.tiltY, 0);
-    spinGroup.rotation.set(motion.pitch, motion.yaw + twist, 0, "YXZ");
+    tiltGroup.rotation.set(
+      desktopScrollOnly ? 0 : motion.tiltX,
+      desktopScrollOnly ? 0 : motion.tiltY,
+      0,
+    );
+    spinGroup.rotation.set(
+      desktopScrollOnly ? toRadians(settings.tilt) : motion.pitch,
+      desktopScrollOnly
+        ? toRadians(settings.startAngle) + scrollProgress * Math.PI * 2
+        : motion.yaw + twist,
+      0,
+      "YXZ",
+    );
+    if (desktopScrollOnly) {
+      decorations.rotation.set(0, 0, 0);
+    } else {
+      decorations.rotation.copy(spinGroup.rotation);
+    }
 
     const settling =
       motion.intro < 1 ||
@@ -569,7 +666,7 @@ const Stage = ({
         Math.abs(motion.tiltGoalY - motion.tiltY) >
         0.0005 ||
       motion.spinSpeed > 0.0005 ||
-      (settings.autoRotate && !reduce) ||
+      (settings.autoRotate && !desktopScrollOnly && !reduce) ||
       (settings.float > 0 && !reduce);
     if (settling && visibleRef.current) invalidate();
   });
@@ -603,6 +700,12 @@ const Stage = ({
               </group>
               <group>
                 <NoodleNest />
+              </group>
+              <group>
+                <SpringRoll />
+              </group>
+              <group>
+                <Mushroom />
               </group>
             </group>
           </group>
@@ -652,6 +755,7 @@ const ModelViewer = ({
   className = "",
   style,
   scrollMotion = true,
+  scrollOnlyOnDesktop = false,
   onModelLoaded,
   ref = undefined,
 }) => {
@@ -661,6 +765,7 @@ const ModelViewer = ({
   const scrollProgressRef = useRef({ progress: 0 });
   const visibleRef = useRef(true);
   const [ready, setReady] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const settings = {
     autoRotate,
     autoRotateSpeed,
@@ -675,6 +780,7 @@ const ModelViewer = ({
     shadow,
     shadowOpacity,
     intro,
+    scrollOnlyOnDesktop: scrollOnlyOnDesktop && isDesktop,
     startAngle,
     tilt,
     offsetX,
@@ -700,6 +806,14 @@ const ModelViewer = ({
   useEffect(() => {
     setReady(false);
   }, [url]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const updateDesktop = () => setIsDesktop(mediaQuery.matches);
+    updateDesktop();
+    mediaQuery.addEventListener("change", updateDesktop);
+    return () => mediaQuery.removeEventListener("change", updateDesktop);
+  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -769,7 +883,10 @@ const ModelViewer = ({
         }}
         style={{
           touchAction: "pan-y",
-          cursor: dragRotate ? "grab" : "default",
+          cursor:
+            dragRotate && !(scrollOnlyOnDesktop && isDesktop)
+              ? "grab"
+              : "default",
           opacity: ready || intro === "none" ? 1 : 0,
           transition: intro === "none" ? "none" : "opacity 0.6s ease",
         }}

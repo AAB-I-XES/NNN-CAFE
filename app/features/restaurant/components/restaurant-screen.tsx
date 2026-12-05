@@ -570,25 +570,11 @@ export function RestaurantScreen({
     if (!isHomePage || !introVisible || !loader) return undefined;
 
     const context = gsap.context(() => {
-      gsap.to(".intro-loader__bowl", {
-        y: -7,
-        rotation: -3,
-        transformOrigin: "50% 70%",
-        duration: 0.7,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
+      gsap.to(".intro-loader__fill", {
+        scaleX: 0.94,
+        duration: 3.2,
+        ease: "power1.inOut",
       });
-      gsap.fromTo(
-        ".intro-loader__fill",
-        { xPercent: -110 },
-        {
-          xPercent: 330,
-          duration: 1.15,
-          ease: "power2.inOut",
-          repeat: -1,
-        },
-      );
     }, loader);
 
     return () => context.revert();
@@ -628,6 +614,12 @@ export function RestaurantScreen({
       return undefined;
     }
 
+    const loader = introLoaderRef.current;
+    if (!loader) {
+      console.error("Could not find the homepage loading screen.");
+      setIntroVisible(false);
+      return undefined;
+    }
     const tagline = heroSection.querySelector<HTMLElement>(".hero-tagline");
     const menuLink = heroSection.querySelector<HTMLElement>(":scope > a");
 
@@ -636,22 +628,22 @@ export function RestaurantScreen({
         onComplete: () => setIntroVisible(false),
       });
       timeline
-        .to(introLoaderRef.current, {
-          xPercent: -105,
+        .to(loader, {
+          yPercent: -105,
           autoAlpha: 0,
-          duration: 0.78,
+          duration: 0.72,
           ease: "power4.inOut",
         })
         .fromTo(
           letters,
-          { yPercent: 150, opacity: 0, rotateX: -45 },
+          { yPercent: 120, opacity: 0, rotateX: -45 },
           {
             yPercent: 0,
             opacity: 1,
             rotateX: 0,
-            duration: 1,
+            duration: 0.78,
             stagger: 0.08,
-            ease: "bounce.out",
+            ease: "power4.out",
           },
           "-=0.1",
         );
@@ -702,11 +694,6 @@ export function RestaurantScreen({
           role="status"
           aria-label="Preparing the menu"
         >
-          <p className="intro-loader__wordmark" aria-hidden="true">
-            <span>N</span>
-            <span>N</span>
-            <span>R</span>
-          </p>
           <div className="intro-loader__content">
             <svg
               className="intro-loader__art"
@@ -715,29 +702,23 @@ export function RestaurantScreen({
             >
               <path
                 className="intro-loader__steam"
-                d="M78 54c-7-9 6-12 0-21m25 21c7-9-6-12 0-21"
+                d="M75 48c-7-10 7-14 0-23m28 23c7-10-7-14 0-23"
               />
               <path
                 className="intro-loader__accent"
                 d="M71 30c14-12 33-12 47-2"
               />
               <path
-                className="intro-loader__bowl"
-                d="M31 67h104c-4 27-21 40-52 40S35 94 31 67Z"
+                className="intro-loader__pan"
+                d="M31 57h104c-4 26-21 39-52 39S35 83 31 57Z"
               />
               <path
-                className="intro-loader__noodles"
-                d="M52 67c8-12 15 12 23 0s15 12 23 0 15 12 23 0"
-              />
-              <path
-                className="intro-loader__rim"
-                d="M31 67c8 7 28 10 52 10s44-3 52-10"
+                className="intro-loader__handle"
+                d="m132 61 57-15"
               />
             </svg>
-            <p className="intro-loader__brand">NNR</p>
-            <p className="intro-loader__caption">
-              Street-crafted noodles are coming up
-            </p>
+            <p className="intro-loader__brand">NNN RESTAURANT</p>
+            <p className="intro-loader__caption">Wok is warming up</p>
             <div className="intro-loader__track" aria-hidden="true">
               <span className="intro-loader__fill" />
             </div>
@@ -772,18 +753,28 @@ export function RestaurantScreen({
               </nav>
               <div
                 className="hero-model-wrap"
-                aria-label="Floating 3D noodle bowl with dumpling, chili, mini bowl, and noodle nest accents"
+                aria-label="Interactive 3D noodle bowl with floating dumpling, chili, mini bowl, noodle nest, spring roll, and mushroom."
               >
+                <span className="hero-model-hint" aria-hidden="true">
+                  <span className="hero-model-hint-desktop">
+                    SCROLL TO ROTATE · MOVE INGREDIENTS
+                  </span>
+                  <span className="hero-model-hint-mobile">
+                    DRAG TO ROTATE
+                  </span>
+                </span>
                 <ModelViewer
                   url="/models/noodle-bowl.glb"
                   width={400}
                   height={400}
                   environment="studio"
                   autoRotate
-                  autoRotateSpeed={0.18}
-                  float={0.28}
+                  autoRotateSpeed={0.42}
+                  autoRotateDelay={0.7}
+                  scrollOnlyOnDesktop
+                  float={0.72}
                   fit={0.95}
-                  hoverTilt={0.12}
+                  hoverTilt={0.45}
                   startAngle={-5}
                   tilt={10}
                   style={{ width: "100%", height: "100%" }}

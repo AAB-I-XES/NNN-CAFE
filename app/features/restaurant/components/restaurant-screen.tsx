@@ -570,7 +570,7 @@ export function RestaurantScreen({
     if (!isHomePage || !introVisible || !loader) return undefined;
 
     const context = gsap.context(() => {
-      gsap.to(".intro-loader__pan", {
+      gsap.to(".intro-loader__bowl", {
         y: -7,
         rotation: -3,
         transformOrigin: "50% 70%",
@@ -581,8 +581,13 @@ export function RestaurantScreen({
       });
       gsap.fromTo(
         ".intro-loader__fill",
-        { scaleX: 0.04 },
-        { scaleX: 0.92, duration: 3.2, ease: "power1.inOut" },
+        { xPercent: -110 },
+        {
+          xPercent: 330,
+          duration: 1.15,
+          ease: "power2.inOut",
+          repeat: -1,
+        },
       );
     }, loader);
 
@@ -632,21 +637,21 @@ export function RestaurantScreen({
       });
       timeline
         .to(introLoaderRef.current, {
-          yPercent: -105,
+          xPercent: -105,
           autoAlpha: 0,
-          duration: 0.72,
+          duration: 0.78,
           ease: "power4.inOut",
         })
         .fromTo(
           letters,
-          { yPercent: 120, opacity: 0, rotateX: -45 },
+          { yPercent: 150, opacity: 0, rotateX: -45 },
           {
             yPercent: 0,
             opacity: 1,
             rotateX: 0,
-            duration: 0.78,
+            duration: 1,
             stagger: 0.08,
-            ease: "power4.out",
+            ease: "bounce.out",
           },
           "-=0.1",
         );
@@ -697,6 +702,11 @@ export function RestaurantScreen({
           role="status"
           aria-label="Preparing the menu"
         >
+          <p className="intro-loader__wordmark" aria-hidden="true">
+            <span>N</span>
+            <span>N</span>
+            <span>R</span>
+          </p>
           <div className="intro-loader__content">
             <svg
               className="intro-loader__art"
@@ -705,20 +715,29 @@ export function RestaurantScreen({
             >
               <path
                 className="intro-loader__steam"
-                d="M78 48c-7-9 6-12 0-21m25 21c7-9-6-12 0-21"
+                d="M78 54c-7-9 6-12 0-21m25 21c7-9-6-12 0-21"
               />
               <path
                 className="intro-loader__accent"
-                d="M71 21c14-12 33-12 47-2"
+                d="M71 30c14-12 33-12 47-2"
               />
               <path
-                className="intro-loader__pan"
-                d="M31 57h104c-4 26-21 39-52 39S35 83 31 57Z"
+                className="intro-loader__bowl"
+                d="M31 67h104c-4 27-21 40-52 40S35 94 31 67Z"
               />
-              <path className="intro-loader__handle" d="m132 61 57-15" />
+              <path
+                className="intro-loader__noodles"
+                d="M52 67c8-12 15 12 23 0s15 12 23 0 15 12 23 0"
+              />
+              <path
+                className="intro-loader__rim"
+                d="M31 67c8 7 28 10 52 10s44-3 52-10"
+              />
             </svg>
-            <p className="intro-loader__brand">NNN RESTAURANT</p>
-            <p className="intro-loader__caption">Wok is warming up</p>
+            <p className="intro-loader__brand">NNR</p>
+            <p className="intro-loader__caption">
+              Street-crafted noodles are coming up
+            </p>
             <div className="intro-loader__track" aria-hidden="true">
               <span className="intro-loader__fill" />
             </div>

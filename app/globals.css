@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Lexend:wght@400;500;600;700&family=Source+Code+Pro:wght@600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block");
+@import url("https://use.typekit.net/dtv2iye.css");
 
 @tailwind base;
 @tailwind components;
@@ -84,6 +85,107 @@ body {
 
 .animate-hero-in {
   animation: fadeSlideUp 0.55s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.intro-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--nnn-cream, #fffaf1);
+  color: var(--nnn-maroon, #5e1628);
+}
+
+.intro-loader__content {
+  display: grid;
+  justify-items: center;
+  width: min(80vw, 22rem);
+  text-align: center;
+}
+
+.intro-loader__art {
+  width: clamp(11rem, 42vw, 18rem);
+  height: auto;
+  overflow: visible;
+}
+
+.intro-loader__pan {
+  fill: var(--nnn-ink, #261813);
+}
+
+.intro-loader__handle {
+  fill: none;
+  stroke: var(--nnn-ink, #261813);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.intro-loader__accent {
+  fill: none;
+  stroke: #f2540a;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.intro-loader__steam {
+  fill: none;
+  stroke: var(--nnn-maroon, #5e1628);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+
+.intro-loader__brand {
+  margin: 1.2rem 0 0;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.intro-loader__caption {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--nnn-ink, #261813);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro-loader__track {
+  width: min(64vw, 14rem);
+  height: 0.2rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(94 22 40 / 14%);
+}
+
+.intro-loader__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0.04);
+  transform-origin: left center;
+  background: #f2540a;
+}
+
+.hero-letter-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  vertical-align: bottom;
+}
+
+.hero-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader {
+    display: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -901,7 +1003,7 @@ body {
   z-index: 1;
   width: 100%;
   color: var(--nnn-paper);
-  font-family: "Lexend", sans-serif;
+  font-family: "norman-variable", sans-serif;
   font-size: clamp(8rem, 34vw, 35rem);
   font-weight: 700;
   letter-spacing: -0.085em;

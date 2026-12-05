@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { gsap } from "gsap";
@@ -11,6 +11,7 @@ const ModelViewer = dynamic(() => import("./model-viewer"), { ssr: false });
 
 type HtmlScreenProps = {
   markup: string;
+  isHomePage?: boolean;
 };
 
 declare global {
@@ -50,6 +51,27 @@ function replaceIconLigatures(root: HTMLElement) {
     icon.textContent = fallback;
     icon.classList.add("symbol-fallback");
   });
+}
+
+function splitHeadingIntoLetters(heading: HTMLElement) {
+  const text = heading.textContent?.trim() ?? "";
+  heading.setAttribute("aria-label", text);
+
+  const masks = Array.from(text, (character) => {
+    const mask = document.createElement("span");
+    mask.className = "hero-letter-mask";
+    mask.setAttribute("aria-hidden", "true");
+    const letter = document.createElement("span");
+    letter.className = "hero-letter";
+    letter.textContent = character;
+    mask.appendChild(letter);
+    return mask;
+  });
+
+  heading.replaceChildren(...masks);
+  return masks
+    .map((mask) => mask.firstElementChild)
+    .filter((letter): letter is Element => letter !== null);
 }
 
 function readCart(): CartItem[] {
@@ -235,9 +257,26 @@ function updateFeaturedItems(root: HTMLElement) {
   });
 }
 
-export function RestaurantScreen({ markup }: HtmlScreenProps) {
+export function RestaurantScreen({
+  markup,
+  isHomePage = false,
+}: HtmlScreenProps) {
   const screenRef = useRef<HTMLDivElement>(null);
+  const introLoaderRef = useRef<HTMLDivElement>(null);
+  const modelReadyRef = useRef(false);
   const [heroSection, setHeroSection] = useState<HTMLElement | null>(null);
+  const [introVisible, setIntroVisible] = useState(isHomePage);
+  const [modelReady, setModelReady] = useState(false);
+  const [minimumLoadingElapsed, setMinimumLoadingElapsed] =
+    useState(!isHomePage);
+  const [loadingTimedOut, setLoadingTimedOut] = useState(false);
+
+  const handleModelLoaded = useCallback(() => {
+    modelReadyRef.current = true;
+    setModelReady(true);
+  }, []);
+  const canRevealIntro =
+    minimumLoadingElapsed && (modelReady || loadingTimedOut);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollToPlugin);
@@ -431,6 +470,133 @@ export function RestaurantScreen({ markup }: HtmlScreenProps) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isHomePage) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIntroVisible(false);
+      setMinimumLoadingElapsed(true);
+      setLoadingTimedOut(true);
+      return undefined;
+    }
+
+    const minimumTimer = window.setTimeout(
+      () => setMinimumLoadingElapsed(true),
+      1600,
+    );
+    const maximumTimer = window.setTimeout(() => {
+      if (!modelReadyRef.current) setLoadingTimedOut(true);
+    }, 3600);
+
+    return () => {
+      window.clearTimeout(minimumTimer);
+      window.clearTimeout(maximumTimer);
+    };
+  }, [isHomePage]);
+
+  useEffect(() => {
+    const loader = introLoaderRef.current;
+    if (!isHomePage || !introVisible || !loader) return undefined;
+
+    const context = gsap.context(() => {
+      gsap.to(".intro-loader__pan", {
+        y: -7,
+        rotation: -3,
+        transformOrigin: "50% 70%",
+        duration: 0.7,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+      });
+      gsap.fromTo(
+        ".intro-loader__fill",
+        { scaleX: 0.04 },
+        { scaleX: 0.92, duration: 3.2, ease: "power1.inOut" },
+      );
+    }, loader);
+
+    return () => context.revert();
+  }, [introVisible, isHomePage]);
+
+  useEffect(() => {
+    if (
+      !isHomePage ||
+      !introVisible ||
+      !canRevealIntro
+    ) {
+      return undefined;
+    }
+    if (!heroSection) {
+      console.error("Could not find the homepage hero for the intro animation.");
+      setIntroVisible(false);
+      return undefined;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIntroVisible(false);
+      return undefined;
+    }
+
+    const heading = heroSection.querySelector<HTMLElement>("h1");
+    if (!heading) {
+      console.error("Could not find the hero heading for the intro animation.");
+      setIntroVisible(false);
+      return undefined;
+    }
+    const letters = splitHeadingIntoLetters(heading);
+    const tagline = heroSection.querySelector<HTMLElement>(".hero-tagline");
+    const menuLink = heroSection.querySelector<HTMLElement>(":scope > a");
+
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({
+        onComplete: () => setIntroVisible(false),
+      });
+      timeline
+        .to(introLoaderRef.current, {
+          yPercent: -105,
+          autoAlpha: 0,
+          duration: 0.72,
+          ease: "power4.inOut",
+        })
+        .fromTo(
+          letters,
+          { yPercent: 120, opacity: 0, rotateX: -45 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            rotateX: 0,
+            duration: 0.78,
+            stagger: 0.08,
+            ease: "power4.out",
+          },
+          "-=0.1",
+        );
+
+      if (tagline) {
+        timeline.fromTo(
+          tagline,
+          { y: 22, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out" },
+          "-=0.3",
+        );
+      }
+      if (menuLink) {
+        timeline.fromTo(
+          menuLink,
+          { y: 16, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" },
+          "-=0.2",
+        );
+      }
+    }, heroSection);
+
+    return () => context.revert();
+  }, [
+    heroSection,
+    introVisible,
+    isHomePage,
+    canRevealIntro,
+  ]);
+
   return (
     <>
       <div
@@ -438,11 +604,46 @@ export function RestaurantScreen({ markup }: HtmlScreenProps) {
         className="restaurant-screen min-h-screen bg-light-surface text-light-on-surface font-body antialiased"
         dangerouslySetInnerHTML={{ __html: markup }}
       />
+      {isHomePage && introVisible ? (
+        <div
+          ref={introLoaderRef}
+          className="intro-loader"
+          role="status"
+          aria-label="Preparing the menu"
+        >
+          <div className="intro-loader__content">
+            <svg
+              className="intro-loader__art"
+              viewBox="0 0 220 130"
+              aria-hidden="true"
+            >
+              <path
+                className="intro-loader__steam"
+                d="M78 48c-7-9 6-12 0-21m25 21c7-9-6-12 0-21"
+              />
+              <path
+                className="intro-loader__accent"
+                d="M71 21c14-12 33-12 47-2"
+              />
+              <path
+                className="intro-loader__pan"
+                d="M31 57h104c-4 26-21 39-52 39S35 83 31 57Z"
+              />
+              <path className="intro-loader__handle" d="m132 61 57-15" />
+            </svg>
+            <p className="intro-loader__brand">NNN RESTAURANT</p>
+            <p className="intro-loader__caption">Wok is warming up</p>
+            <div className="intro-loader__track" aria-hidden="true">
+              <span className="intro-loader__fill" />
+            </div>
+          </div>
+        </div>
+      ) : null}
       {heroSection
         ? createPortal(
             <div
               className="hero-model-wrap"
-              aria-label="Floating 3D noodle bowl"
+              aria-label="Floating 3D noodle bowl with dumpling, chili, and mini bowl accents"
             >
               <ModelViewer
                 url="/models/noodle-bowl.glb"
@@ -452,11 +653,12 @@ export function RestaurantScreen({ markup }: HtmlScreenProps) {
                 autoRotate
                 autoRotateSpeed={0.18}
                 float={0.28}
-                fit={0.92}
+                fit={0.82}
                 hoverTilt={0.12}
                 startAngle={-5}
                 tilt={10}
                 style={{ width: "100%", height: "100%" }}
+                onModelLoaded={handleModelLoaded}
               />
             </div>,
             heroSection,

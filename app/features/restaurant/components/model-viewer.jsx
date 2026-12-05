@@ -17,6 +17,8 @@ import {
   useFBX,
   useGLTF,
 } from "@react-three/drei";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
 import * as THREE from "three";
 
@@ -62,6 +64,74 @@ const ObjModel = ({ url, children }) => {
   const object = useMemo(() => obj.clone(true), [obj]);
   return children(object);
 };
+
+const Dumpling = () => (
+  <group scale={0.36}>
+    <mesh position={[0, 0.08, 0]} scale={[1.1, 0.7, 0.95]} castShadow>
+      <sphereGeometry args={[0.62, 20, 16]} />
+      <meshStandardMaterial color="#f4d8ac" roughness={0.78} />
+    </mesh>
+    <mesh position={[0, 0.48, 0]} scale={[0.2, 0.3, 0.2]} castShadow>
+      <sphereGeometry args={[0.42, 14, 12]} />
+      <meshStandardMaterial color="#f4d8ac" roughness={0.78} />
+    </mesh>
+    {[-0.42, -0.21, 0, 0.21, 0.42].map((angle) => (
+      <mesh
+        key={angle}
+        position={[Math.sin(angle) * 0.37, 0.28, Math.cos(angle) * 0.37]}
+        rotation={[0.35, angle, 0]}
+        scale={[0.07, 0.25, 0.07]}
+      >
+        <sphereGeometry args={[0.5, 10, 8]} />
+        <meshStandardMaterial color="#e8c99a" roughness={0.82} />
+      </mesh>
+    ))}
+  </group>
+);
+
+const Chili = () => (
+  <group scale={0.45} rotation={[0, 0, -0.45]}>
+    <mesh castShadow>
+      <capsuleGeometry args={[0.16, 0.9, 6, 12]} />
+      <meshStandardMaterial color="#e84632" roughness={0.4} />
+    </mesh>
+    <mesh position={[0, 0.62, 0]} rotation={[0, 0, 0.4]}>
+      <coneGeometry args={[0.09, 0.3, 8]} />
+      <meshStandardMaterial color="#547b38" roughness={0.62} />
+    </mesh>
+  </group>
+);
+
+const TinyBowl = () => (
+  <group scale={0.48}>
+    <mesh position={[0, -0.06, 0]} castShadow>
+      <cylinderGeometry args={[0.32, 0.22, 0.25, 24, 1, true]} />
+      <meshStandardMaterial
+        color="#f4e3c8"
+        roughness={0.48}
+        side={THREE.DoubleSide}
+      />
+    </mesh>
+    <mesh position={[0, 0.08, 0]}>
+      <torusGeometry args={[0.31, 0.035, 8, 24]} />
+      <meshStandardMaterial color="#f8efdF" roughness={0.4} />
+    </mesh>
+    <mesh position={[0, 0.08, 0]} scale={[1, 0.22, 1]}>
+      <sphereGeometry args={[0.26, 18, 12]} />
+      <meshStandardMaterial color="#df8c37" roughness={0.56} />
+    </mesh>
+    {[0, 1, 2].map((index) => (
+      <mesh
+        key={index}
+        position={[-0.1 + index * 0.1, 0.14, 0.03]}
+        rotation={[0.3, index * 0.7, 0.4]}
+      >
+        <torusGeometry args={[0.08, 0.018, 6, 12]} />
+        <meshStandardMaterial color="#f5d17c" roughness={0.68} />
+      </mesh>
+    ))}
+  </group>
+);
 
 const Model = ({ url, children }) => {
   const extension = url.split("?")[0].split(".").pop().toLowerCase();
@@ -111,12 +181,20 @@ const Lighting = ({ environment, intensity }) => {
   );
 };
 
-const Stage = ({ object, settingsRef, visibleRef, onReady }) => {
+const Stage = ({
+  object,
+  settingsRef,
+  visibleRef,
+  scrollProgressRef,
+  onReady,
+}) => {
   const { camera, gl, size, invalidate } = useThree();
   const placeRef = useRef(null);
+  const scrollRootRef = useRef(null);
   const floatRef = useRef(null);
   const tiltRef = useRef(null);
   const spinRef = useRef(null);
+  const decorationsRef = useRef(null);
   const bounds = useMemo(() => measure(object), [object]);
   const motionRef = useRef(null);
 
@@ -299,14 +377,26 @@ const Stage = ({ object, settingsRef, visibleRef, onReady }) => {
 
   useFrame((_, delta) => {
     const place = placeRef.current;
+    const scrollRoot = scrollRootRef.current;
     const floatGroup = floatRef.current;
     const tiltGroup = tiltRef.current;
     const spinGroup = spinRef.current;
-    if (!place || !floatGroup || !tiltGroup || !spinGroup) return;
+    const decorations = decorationsRef.current;
+    if (
+      !place ||
+      !scrollRoot ||
+      !floatGroup ||
+      !tiltGroup ||
+      !spinGroup ||
+      !decorations
+    ) {
+      return;
+    }
     const settings = settingsRef.current;
     const dt = Math.min(delta, 0.05);
     motion.clock += dt;
     motion.idle += dt;
+    const scrollProgress = scrollProgressRef.current.progress;
     const reduce = settings.reducedMotion;
     if (motion.intro < 1) {
       motion.intro = reduce
@@ -376,6 +466,11 @@ const Stage = ({ object, settingsRef, visibleRef, onReady }) => {
       settings.offsetY * halfHeight,
       0,
     );
+    scrollRoot.position.y = -scrollProgress * 0.18;
+    scrollRoot.rotation.z = scrollProgress * 0.12;
+    scrollRoot.scale.setScalar(1 - scrollProgress * 0.08);
+    decorations.rotation.y = scrollProgress * 0.8;
+    decorations.rotation.z = -scrollProgress * 0.12;
     const rise =
       settings.intro === "rise" ? (1 - eased) * -0.45 : 0;
     const grow = settings.intro === "rise" ? 0.9 + 0.1 * eased : 1;
@@ -408,19 +503,35 @@ const Stage = ({ object, settingsRef, visibleRef, onReady }) => {
 
   return (
     <group ref={placeRef}>
-      <group ref={floatRef}>
-        <group ref={tiltRef}>
-          <group ref={spinRef}>
-            <group
-              scale={bounds.scale}
-              position={[
-                -bounds.center.x * bounds.scale,
-                -bounds.center.y * bounds.scale,
-                -bounds.center.z * bounds.scale,
-              ]}
-            >
-              <primitive object={object} />
+      <group ref={scrollRootRef}>
+        <group ref={floatRef}>
+          <group ref={tiltRef}>
+            <group ref={spinRef}>
+              <group
+                scale={bounds.scale}
+                position={[
+                  -bounds.center.x * bounds.scale,
+                  -bounds.center.y * bounds.scale,
+                  -bounds.center.z * bounds.scale,
+                ]}
+              >
+                <primitive object={object} />
+              </group>
             </group>
+          </group>
+        </group>
+        <group ref={decorationsRef}>
+          <group position={[-1.28, 0.78, 0.25]} rotation={[0.1, 0.2, -0.15]}>
+            <Dumpling />
+          </group>
+          <group position={[1.32, 0.5, 0.32]} rotation={[0, 0.1, 0.2]}>
+            <Chili />
+          </group>
+          <group position={[-1.3, -0.72, 0.3]} rotation={[0.1, -0.2, 0.1]}>
+            <TinyBowl />
+          </group>
+          <group position={[1.3, -0.72, 0.35]} rotation={[0.2, 0.3, -0.2]}>
+            <Dumpling />
           </group>
         </group>
       </group>
@@ -467,12 +578,14 @@ const ModelViewer = ({
   resetOnDoubleClick = true,
   className = "",
   style,
-  onModelLoaded = undefined,
+  scrollMotion = true,
+  onModelLoaded,
   ref = undefined,
 }) => {
   const glRef = useRef(null);
   const invalidateRef = useRef(null);
   const containerRef = useRef(null);
+  const scrollProgressRef = useRef({ progress: 0 });
   const visibleRef = useRef(true);
   const [ready, setReady] = useState(false);
   const settings = {
@@ -526,6 +639,41 @@ const ModelViewer = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const container = containerRef.current;
+    const section = container?.closest("section");
+    if (
+      !scrollMotion ||
+      !container ||
+      !section ||
+      settingsRef.current.reducedMotion
+    ) {
+      return undefined;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    const context = gsap.context(() => {
+      gsap.to(scrollProgressRef.current, {
+        progress: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          onUpdate: () => invalidateRef.current?.(),
+        },
+      });
+    }, container);
+
+    return () => {
+      context.revert();
+      scrollProgressRef.current.progress = 0;
+      invalidateRef.current?.();
+    };
+  }, [scrollMotion]);
+
   const handleReady = useCallback(() => {
     setReady(true);
     onModelLoaded?.();
@@ -564,6 +712,7 @@ const ModelViewer = ({
                   object={object}
                   settingsRef={settingsRef}
                   visibleRef={visibleRef}
+                  scrollProgressRef={scrollProgressRef}
                   onReady={handleReady}
                 />
               )}

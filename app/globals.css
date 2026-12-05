@@ -1594,7 +1594,7 @@ body {
   .restaurant-screen--hero-islands main#top > section:first-child > h1 {
     position: absolute;
     z-index: 0;
-    top: 48%;
+    top: 43%;
     left: 50%;
     width: max-content;
     max-width: none;
@@ -1608,10 +1608,10 @@ body {
   .restaurant-screen--hero-islands .hero-model-wrap {
     position: absolute;
     z-index: 1;
-    top: 51%;
+    top: 58%;
     left: 50%;
-    width: min(86vw, 74rem);
-    height: min(70svh, 42rem);
+    width: min(90vw, 78rem);
+    height: min(74svh, 44rem);
     max-height: none;
     transform: translate(-50%, -50%);
   }

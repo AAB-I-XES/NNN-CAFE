@@ -1222,3 +1222,107 @@ body {
 .restaurant-screen--hero-islands main#top > section:first-child {
   min-height: 100svh;
 }
+
+.restaurant-screen--hero-islands main#top {
+  gap: 0;
+  padding-bottom: 0;
+}
+
+.restaurant-screen--hero-islands main#top > section:not(:first-child),
+.restaurant-screen--hero-islands main#top > footer {
+  display: none !important;
+}
+
+#category-order-island {
+  position: fixed;
+  z-index: 50;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  width: min(calc(100% - 1.5rem), 32rem);
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.9rem;
+  transform: translateX(-50%);
+  border: 1px solid rgb(94 22 40 / 15%);
+  border-radius: 1.25rem;
+  background: rgb(255 250 247 / 97%);
+  box-shadow: 0 1rem 3rem rgb(35 13 17 / 22%);
+  backdrop-filter: blur(16px);
+}
+
+#category-order-island .order-checkout-island__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--nnn-maroon);
+  font-family: "Oswald", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+#category-order-island .order-checkout-island__heading span:last-child {
+  color: var(--nnn-ink);
+  font-family: "Lexend", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+#category-order-island .order-checkout-island__items {
+  display: flex;
+  max-height: 6rem;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow-y: auto;
+  color: var(--nnn-ink);
+  font-size: 0.8rem;
+}
+
+#category-order-island .order-checkout-island__items p {
+  margin: 0;
+  color: rgb(39 27 27 / 68%);
+}
+
+#category-order-island .order-checkout-island__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+#category-order-island .order-checkout-island__item span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#category-order-island .order-checkout-island__item span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+#category-order-island > a {
+  display: flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--nnn-maroon);
+  color: var(--nnn-paper);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#category-order-island > a:hover {
+  background: var(--nnn-ink);
+}
+
+#category-order-island > a span:last-child {
+  font-variant-numeric: tabular-nums;
+}

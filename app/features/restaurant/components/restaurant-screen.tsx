@@ -359,13 +359,36 @@ export function RestaurantScreen({
       const countElement = document.getElementById("header-cart-count");
       const dockLabel = document.getElementById("dock-cart-label");
       const dockTotal = document.getElementById("dock-cart-total");
+      const dockCount = document.getElementById("dock-cart-count");
+      const dockItems = document.getElementById("dock-cart-items");
 
       if (countElement) countElement.textContent = String(itemCount);
       if (dockLabel) {
-        const label = window.location.pathname === "/category" ? "View Order" : "Checkout";
-        dockLabel.textContent = `${label} (${itemCount} items)`;
+        dockLabel.textContent = `Checkout (${itemCount} ${itemCount === 1 ? "item" : "items"})`;
       }
       if (dockTotal) dockTotal.textContent = formatRupees(total);
+      if (dockCount) {
+        dockCount.textContent = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
+      }
+      if (dockItems) {
+        dockItems.replaceChildren();
+        if (cart.length === 0) {
+          const empty = document.createElement("p");
+          empty.textContent = "Your cart is empty.";
+          dockItems.appendChild(empty);
+        } else {
+          cart.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "order-checkout-island__item";
+            const name = document.createElement("span");
+            name.textContent = `${item.name} × ${item.quantity}`;
+            const price = document.createElement("span");
+            price.textContent = formatRupees(item.price * item.quantity);
+            row.append(name, price);
+            dockItems.appendChild(row);
+          });
+        }
+      }
       updateCheckout(cart);
 
       const confirmationPayment = Array.from(
@@ -675,7 +698,7 @@ export function RestaurantScreen({
                     </span>
                     <span>{cartCount}</span>
                   </a>
-                  <a className="hero-island hero-island--menu" href="#categories">
+                  <a className="hero-island hero-island--menu" href="/category">
                     Menu <span aria-hidden="true">↓</span>
                   </a>
                 </div>

@@ -268,13 +268,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Sticky Bottom Order Dock -->
-    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-low border-t border-light-outline-variant px-page-margin py-gutter-md">
-      <a href="../noodle-checkout-paywall/NoodleCheckoutPaywall.html" class="w-full py-gutter-md px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container flex items-center justify-between">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
-          <span id="dock-cart-label" data-design-text-token="label-lg" class="font-label text-label-lg">Checkout (2 items)</span>
-        </div>
-        <span id="dock-cart-total" data-design-text-token="title-md" class="font-title text-title-md tabular-nums">$18.00</span>
+    <div id="category-order-island" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30">
+      <div class="order-checkout-island__heading">
+        <span>YOUR ORDER</span>
+        <span id="dock-cart-count">0 items</span>
+      </div>
+      <div id="dock-cart-items" class="order-checkout-island__items" aria-live="polite">
+        <p>Your cart is empty.</p>
+      </div>
+      <a href="../noodle-checkout-paywall/NoodleCheckoutPaywall.html" id="dock-cart-link">
+        <span id="dock-cart-label">Checkout</span>
+        <span id="dock-cart-total">$0.00</span>
       </a>
     </div>
 

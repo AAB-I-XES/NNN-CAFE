@@ -12,6 +12,7 @@ const ModelViewer = dynamic(() => import("./model-viewer"), { ssr: false });
 type HtmlScreenProps = {
   markup: string;
   isHomePage?: boolean;
+  showOrderDock?: boolean;
 };
 
 declare global {
@@ -260,6 +261,7 @@ function updateFeaturedItems(root: HTMLElement) {
 export function RestaurantScreen({
   markup,
   isHomePage = false,
+  showOrderDock = false,
 }: HtmlScreenProps) {
   const screenRef = useRef<HTMLDivElement>(null);
   const introLoaderRef = useRef<HTMLDivElement>(null);
@@ -267,6 +269,7 @@ export function RestaurantScreen({
   const [heroSection, setHeroSection] = useState<HTMLElement | null>(null);
   const [introVisible, setIntroVisible] = useState(isHomePage);
   const [modelReady, setModelReady] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const [minimumLoadingElapsed, setMinimumLoadingElapsed] =
     useState(!isHomePage);
   const [loadingTimedOut, setLoadingTimedOut] = useState(false);
@@ -352,6 +355,7 @@ export function RestaurantScreen({
     const updateCart = () => {
       const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
       const total = cartTotal(cart);
+      setCartCount(itemCount);
       const countElement = document.getElementById("header-cart-count");
       const dockLabel = document.getElementById("dock-cart-label");
       const dockTotal = document.getElementById("dock-cart-total");
@@ -392,6 +396,11 @@ export function RestaurantScreen({
       window.addToCart?.("Menu item", price);
     };
 
+    if (isHomePage) {
+      screenRef.current?.querySelector("header")?.remove();
+      screenRef.current?.querySelector("#mobile-nav")?.remove();
+    }
+
     categoryGroups.forEach(({ menu, buttons }) => {
       const firstButton = buttons[0];
       if (firstButton) {
@@ -409,7 +418,7 @@ export function RestaurantScreen({
     const hero = screenRef.current?.querySelector<HTMLElement>(
       "main#top > section:first-child",
     );
-    if (window.location.pathname === "/" && hero) {
+    if (isHomePage && hero) {
       setHeroSection(hero);
     }
 
@@ -468,7 +477,7 @@ export function RestaurantScreen({
       delete window.addNoodleItem;
       gsap.killTweensOf(window);
     };
-  }, []);
+  }, [isHomePage]);
 
   useEffect(() => {
     if (!isHomePage) return undefined;
@@ -601,7 +610,13 @@ export function RestaurantScreen({
     <>
       <div
         ref={screenRef}
-        className="restaurant-screen min-h-screen bg-light-surface text-light-on-surface font-body antialiased"
+        className={[
+          "restaurant-screen min-h-screen bg-light-surface text-light-on-surface font-body antialiased",
+          isHomePage && "restaurant-screen--hero-islands",
+          showOrderDock && "restaurant-screen--show-order-dock",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         dangerouslySetInnerHTML={{ __html: markup }}
       />
       {isHomePage && introVisible ? (
@@ -641,26 +656,51 @@ export function RestaurantScreen({
       ) : null}
       {heroSection
         ? createPortal(
-            <div
-              className="hero-model-wrap"
-              aria-label="Floating 3D noodle bowl with dumpling, chili, and mini bowl accents"
-            >
-              <ModelViewer
-                url="/models/noodle-bowl.glb"
-                width={400}
-                height={400}
-                environment="studio"
-                autoRotate
-                autoRotateSpeed={0.18}
-                float={0.28}
-                fit={0.82}
-                hoverTilt={0.12}
-                startAngle={-5}
-                tilt={10}
-                style={{ width: "100%", height: "100%" }}
-                onModelLoaded={handleModelLoaded}
-              />
-            </div>,
+            <>
+              <nav className="hero-ui-islands" aria-label="Quick links">
+                <a className="hero-island hero-island--brand" href="#top">
+                  NNN RESTAURANT
+                </a>
+                <div className="hero-island-actions">
+                  <a
+                    className="hero-island hero-island--cart"
+                    href="/checkout"
+                    aria-label={`Cart, ${cartCount} items`}
+                  >
+                    <span
+                      className="material-symbols-outlined"
+                      aria-hidden="true"
+                    >
+                      shopping_bag
+                    </span>
+                    <span>{cartCount}</span>
+                  </a>
+                  <a className="hero-island hero-island--menu" href="#categories">
+                    Menu <span aria-hidden="true">↓</span>
+                  </a>
+                </div>
+              </nav>
+              <div
+                className="hero-model-wrap"
+                aria-label="Floating 3D noodle bowl with dumpling, chili, mini bowl, and noodle nest accents"
+              >
+                <ModelViewer
+                  url="/models/noodle-bowl.glb"
+                  width={400}
+                  height={400}
+                  environment="studio"
+                  autoRotate
+                  autoRotateSpeed={0.18}
+                  float={0.28}
+                  fit={0.82}
+                  hoverTilt={0.12}
+                  startAngle={-5}
+                  tilt={10}
+                  style={{ width: "100%", height: "100%" }}
+                  onModelLoaded={handleModelLoaded}
+                />
+              </div>
+            </>,
             heroSection,
           )
         : null}

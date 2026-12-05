@@ -30,6 +30,36 @@ const PITCH_LIMIT = (65 * Math.PI) / 180;
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
 const measured = new WeakMap();
 const announced = new WeakSet();
+const decorationPaths = [
+  {
+    position: [-1.28, 0.78, 0.25],
+    drift: [-0.46, 0.32, 0.14],
+    rotation: [0.1, 0.2, -0.15],
+    turn: [0.45, 0.55, -0.8],
+    scale: 0.12,
+  },
+  {
+    position: [1.32, 0.5, 0.32],
+    drift: [0.52, 0.24, -0.12],
+    rotation: [0, 0.1, 0.2],
+    turn: [-0.35, -0.7, 0.65],
+    scale: -0.06,
+  },
+  {
+    position: [-1.3, -0.72, 0.3],
+    drift: [-0.38, -0.34, -0.08],
+    rotation: [0.1, -0.2, 0.1],
+    turn: [0.55, 0.35, 0.45],
+    scale: 0.08,
+  },
+  {
+    position: [1.3, -0.72, 0.35],
+    drift: [0.43, -0.3, 0.16],
+    rotation: [0.2, 0.3, -0.2],
+    turn: [-0.5, 0.6, -0.35],
+    scale: 0.14,
+  },
+];
 
 const measure = (object) => {
   if (measured.has(object)) return measured.get(object);
@@ -130,6 +160,29 @@ const TinyBowl = () => (
         <meshStandardMaterial color="#f5d17c" roughness={0.68} />
       </mesh>
     ))}
+  </group>
+);
+
+const NoodleNest = () => (
+  <group scale={0.4} rotation={[0.15, 0.2, -0.1]}>
+    <mesh position={[0, -0.08, 0]} scale={[1, 0.3, 1]}>
+      <sphereGeometry args={[0.42, 18, 12]} />
+      <meshStandardMaterial color="#d99542" roughness={0.7} />
+    </mesh>
+    {[0, 1, 2].map((index) => (
+      <mesh
+        key={index}
+        position={[0, index * 0.025, 0]}
+        rotation={[0.05 + index * 0.12, index * 0.5, 0.12]}
+      >
+        <torusGeometry args={[0.3 - index * 0.035, 0.045, 8, 24]} />
+        <meshStandardMaterial color="#f0c875" roughness={0.55} />
+      </mesh>
+    ))}
+    <mesh position={[0.1, 0.09, 0.02]}>
+      <sphereGeometry args={[0.09, 12, 8]} />
+      <meshStandardMaterial color="#7a9c45" roughness={0.6} />
+    </mesh>
   </group>
 );
 
@@ -469,8 +522,28 @@ const Stage = ({
     scrollRoot.position.y = -scrollProgress * 0.18;
     scrollRoot.rotation.z = scrollProgress * 0.12;
     scrollRoot.scale.setScalar(1 - scrollProgress * 0.08);
-    decorations.rotation.y = scrollProgress * 0.8;
-    decorations.rotation.z = -scrollProgress * 0.12;
+    decorations.children.forEach((decoration, index) => {
+      const path = decorationPaths[index];
+      if (!path) return;
+      const bob = reduce
+        ? 0
+        : Math.sin(motion.clock * (1.2 + index * 0.17) + index) *
+          settings.float *
+          0.12;
+      decoration.position.set(
+        path.position[0] + path.drift[0] * scrollProgress,
+        path.position[1] + path.drift[1] * scrollProgress + bob,
+        path.position[2] + path.drift[2] * scrollProgress,
+      );
+      decoration.rotation.set(
+        path.rotation[0] + path.turn[0] * scrollProgress,
+        path.rotation[1] + path.turn[1] * scrollProgress,
+        path.rotation[2] + path.turn[2] * scrollProgress,
+      );
+      decoration.scale.setScalar(
+        1 + Math.sin(scrollProgress * Math.PI) * path.scale,
+      );
+    });
     const rise =
       settings.intro === "rise" ? (1 - eased) * -0.45 : 0;
     const grow = settings.intro === "rise" ? 0.9 + 0.1 * eased : 1;
@@ -518,20 +591,20 @@ const Stage = ({
                 <primitive object={object} />
               </group>
             </group>
-          </group>
-        </group>
-        <group ref={decorationsRef}>
-          <group position={[-1.28, 0.78, 0.25]} rotation={[0.1, 0.2, -0.15]}>
-            <Dumpling />
-          </group>
-          <group position={[1.32, 0.5, 0.32]} rotation={[0, 0.1, 0.2]}>
-            <Chili />
-          </group>
-          <group position={[-1.3, -0.72, 0.3]} rotation={[0.1, -0.2, 0.1]}>
-            <TinyBowl />
-          </group>
-          <group position={[1.3, -0.72, 0.35]} rotation={[0.2, 0.3, -0.2]}>
-            <Dumpling />
+            <group ref={decorationsRef}>
+              <group>
+                <Dumpling />
+              </group>
+              <group>
+                <Chili />
+              </group>
+              <group>
+                <TinyBowl />
+              </group>
+              <group>
+                <NoodleNest />
+              </group>
+            </group>
           </group>
         </group>
       </group>

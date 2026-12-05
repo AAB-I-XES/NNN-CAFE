@@ -348,31 +348,32 @@ body {
 
   .restaurant-screen #story {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.618fr) minmax(0, 1fr);
     align-items: center;
-    column-gap: clamp(2rem, 6vw, 5rem);
+    column-gap: clamp(1.618rem, 4vw, 4.236rem);
   }
 
   .restaurant-screen #story > h2,
-  .restaurant-screen #story > p {
+  .restaurant-screen #story > p,
+  .restaurant-screen #story > .story-info {
     grid-column: 1;
   }
 
-  .restaurant-screen #story > div:first-of-type {
+  .restaurant-screen #story > .story-image {
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
   }
 
-  .restaurant-screen #story > div:nth-of-type(2),
-  .restaurant-screen #story > div:nth-of-type(3) {
+  .restaurant-screen #story > .story-reviews,
+  .restaurant-screen #story > .story-newsletter {
     grid-column: 1 / -1;
   }
 
-  .restaurant-screen #story > div:first-of-type img {
+  .restaurant-screen #story > .story-image img {
     height: clamp(20rem, 36vw, 32rem);
   }
 
-  .restaurant-screen #story > div:nth-of-type(2) {
+  .restaurant-screen #story > .story-reviews {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -736,24 +737,64 @@ body {
   line-height: 1.8;
 }
 
-.restaurant-screen #story > div:first-of-type {
+.restaurant-screen #story > .story-image {
   border: 0;
   border-radius: 0.5rem;
   box-shadow: 0 1.5rem 3rem -2rem rgb(39 27 27 / 50%);
 }
 
-.restaurant-screen #story > div:nth-of-type(2) article {
+.restaurant-screen #story > .story-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+}
+
+.restaurant-screen #story > .story-info article {
+  display: flex;
+  min-height: 7rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1rem;
   border: 1px solid var(--nnn-line);
   border-radius: 0.4rem;
   background: var(--nnn-paper);
 }
 
-.restaurant-screen #story > div:nth-of-type(3) {
+.restaurant-screen #story > .story-info article > span {
+  color: var(--nnn-maroon);
+  font-family: "Oswald", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.restaurant-screen #story > .story-info article > strong,
+.restaurant-screen #story > .story-info article > a {
+  color: var(--nnn-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.restaurant-screen #story > .story-info article > a:hover {
+  color: var(--nnn-maroon);
+  text-decoration: underline;
+}
+
+.restaurant-screen #story > .story-reviews article {
+  border: 1px solid var(--nnn-line);
+  border-radius: 0.4rem;
+  background: var(--nnn-paper);
+}
+
+.restaurant-screen #story > .story-newsletter {
   padding: clamp(1.5rem, 4vw, 3rem);
   background: #eadcc7;
 }
 
-.restaurant-screen #story > div:nth-of-type(3) h3 {
+.restaurant-screen #story > .story-newsletter h3 {
   color: var(--nnn-maroon);
   font-size: clamp(1.5rem, 3vw, 2.5rem);
 }
@@ -1224,13 +1265,136 @@ body {
 }
 
 .restaurant-screen--hero-islands main#top {
-  gap: 0;
-  padding-bottom: 0;
+  gap: clamp(4rem, 8vw, 6.854rem);
+  padding-bottom: clamp(4rem, 8vw, 6.854rem);
 }
 
-.restaurant-screen--hero-islands main#top > section:not(:first-child),
+.restaurant-screen--hero-islands main#top > section:not(:first-child):not(#story),
 .restaurant-screen--hero-islands main#top > footer {
   display: none !important;
+}
+
+.restaurant-screen--hero-islands main#top > section:first-child {
+  gap: clamp(1.25rem, 2.6vw, 2.618rem);
+  overflow: visible;
+  padding: clamp(6rem, 10vw, 8rem) 1rem 3rem;
+}
+
+.restaurant-screen--hero-islands main#top > section:first-child > h1 {
+  font-size: clamp(8.5rem, 38vw, 40rem);
+}
+
+.restaurant-screen--hero-islands .hero-model-wrap {
+  width: min(100%, 70rem);
+  height: clamp(22rem, 52vw, 48rem);
+  margin-top: clamp(-1.5rem, -2vw, -0.5rem);
+  margin-bottom: 0;
+}
+
+.restaurant-screen--hero-islands main#top > section:first-child > .hero-tagline {
+  max-width: 38rem;
+  font-size: clamp(1.1rem, 4vw, 1.618rem);
+}
+
+.restaurant-screen--hero-islands #story {
+  display: flex;
+  width: min(calc(100% - 2rem), 76rem);
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.6vw, 2.618rem);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid var(--nnn-line);
+}
+
+.restaurant-screen--hero-islands #story > h2 {
+  max-width: 14ch;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+}
+
+.restaurant-screen--hero-islands #story > p {
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.restaurant-screen--hero-islands #story > .story-image img {
+  width: 100%;
+  min-height: 15rem;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .restaurant-screen--hero-islands main#top > section:first-child > h1 {
+    font-size: clamp(10rem, 36vw, 32rem);
+  }
+
+  .restaurant-screen--hero-islands .hero-model-wrap {
+    width: min(88vw, 66rem);
+    height: clamp(28rem, 50vw, 45rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .restaurant-screen--hero-islands main#top > section:first-child {
+    grid-template-areas:
+      "title model"
+      "tagline model"
+      "cta model";
+    grid-template-columns: minmax(0, 0.618fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    justify-items: start;
+    align-content: center;
+    column-gap: clamp(2rem, 4vw, 4.236rem);
+    row-gap: clamp(1.25rem, 2vw, 2rem);
+    padding: clamp(7rem, 10vh, 9rem) clamp(2rem, 6.18vw, 7rem) 4rem;
+    text-align: left;
+  }
+
+  .restaurant-screen--hero-islands main#top > section:first-child > a {
+    justify-self: start;
+  }
+
+  .restaurant-screen--hero-islands main#top > section:first-child > h1 {
+    font-size: clamp(11rem, 16vw, 24rem);
+    text-align: left;
+  }
+
+  .restaurant-screen--hero-islands main#top > section:first-child > .hero-tagline {
+    text-align: left;
+  }
+
+  .restaurant-screen--hero-islands .hero-model-wrap {
+    width: min(100%, 72rem);
+    height: clamp(30rem, 44vw, 50rem);
+    margin: 0;
+    justify-self: stretch;
+  }
+
+  .restaurant-screen--hero-islands #story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.618fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(1.618rem, 4vw, 4.236rem);
+  }
+
+  .restaurant-screen--hero-islands #story > h2,
+  .restaurant-screen--hero-islands #story > p,
+  .restaurant-screen--hero-islands #story > .story-info {
+    grid-column: 1;
+  }
+
+  .restaurant-screen--hero-islands #story > .story-image {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  .restaurant-screen--hero-islands #story > .story-image img {
+    height: clamp(24rem, 36vw, 34rem);
+  }
+
+  .restaurant-screen--hero-islands #story > .story-reviews,
+  .restaurant-screen--hero-islands #story > .story-newsletter {
+    grid-column: 1 / -1;
+  }
 }
 
 #category-order-island {
@@ -1242,6 +1406,8 @@ body {
   width: min(calc(100% - 1.5rem), 32rem);
   flex-direction: column;
   gap: 0.65rem;
+  max-height: 18rem;
+  overflow: hidden;
   padding: 0.9rem;
   transform: translateX(-50%);
   border: 1px solid rgb(94 22 40 / 15%);
@@ -1249,6 +1415,7 @@ body {
   background: rgb(255 250 247 / 97%);
   box-shadow: 0 1rem 3rem rgb(35 13 17 / 22%);
   backdrop-filter: blur(16px);
+  transition: max-height 360ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 #category-order-island .order-checkout-island__heading {
@@ -1262,12 +1429,44 @@ body {
   letter-spacing: 0.06em;
 }
 
-#category-order-island .order-checkout-island__heading span:last-child {
+#category-order-island .order-checkout-island__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+#category-order-island .order-checkout-island__actions > span {
   color: var(--nnn-ink);
   font-family: "Lexend", sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0;
+}
+
+#category-order-island .order-checkout-island__actions button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--nnn-line);
+  border-radius: 50%;
+  background: var(--nnn-paper);
+  color: var(--nnn-maroon);
+  cursor: pointer;
+}
+
+#category-order-island .order-checkout-island__actions button span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+#category-order-island .order-checkout-island__actions button:hover {
+  background: #eadcc7;
+}
+
+#category-order-island .order-checkout-island__actions button:focus-visible {
+  outline: 2px solid var(--nnn-maroon);
+  outline-offset: 2px;
 }
 
 #category-order-island .order-checkout-island__items {
@@ -1325,4 +1524,19 @@ body {
 
 #category-order-island > a span:last-child {
   font-variant-numeric: tabular-nums;
+}
+
+#category-order-island.is-collapsed {
+  max-height: 5rem;
+}
+
+#category-order-island.is-collapsed .order-checkout-island__items,
+#category-order-island.is-collapsed > a {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #category-order-island {
+    transition: none;
+  }
 }

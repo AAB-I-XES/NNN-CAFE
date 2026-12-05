@@ -429,18 +429,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- THIRD LAYOUT: Brand Story, Cafe Interior, Reviews & Newsletter -->
       <section id="story" class="px-page-margin flex flex-col gap-gutter-lg">
         <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile uppercase text-brand-orange leading-tight text-balance">
-          FOOD IS A WAY TO ENJOY LIFE
+          ABOUT THE KITCHEN
         </h2>
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
           Our kitchen brings together warm hospitality and bold street-food craft. Whether you dine in at our downtown counter or order hot noodles straight to your couch, every bowl is cooked to order.
         </p>
 
-        <div class="rounded-md overflow-hidden border border-light-outline-variant">
+        <div class="story-info" aria-label="Restaurant information">
+          <article>
+            <span>HOURS</span>
+            <strong>Every day · 10:00–22:00</strong>
+          </article>
+          <article>
+            <span>FIND US</span>
+            <strong>Downtown counter</strong>
+          </article>
+          <article>
+            <span>MADE TO ORDER</span>
+            <strong>Wok-fresh, one bowl at a time</strong>
+          </article>
+          <article>
+            <span>CALL</span>
+            <a href="tel:+14158934657">+1 (415) 893-4657</a>
+          </article>
+        </div>
+
+        <div class="story-image rounded-md overflow-hidden border border-light-outline-variant">
           <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXYZ5NyRgeBqdKhgy7lWG6lbh4HTVECvkHuRrM9ysdBkz_9FeUfX6U7t_OdZCGUtYVOBdq-CoUwS0rlQoR5JpC5FzEXcDzlGzLI43qjOY7rsIeuT6lVjwG5MCafad_mHaik3ZBdB3F6AbiIUnWaEzX3iPcnE9yjHxpGzqSZOEl4EH49SVZW22HxchSUWlfhKncGXqE0EIBMrYB2qWWoigV4nStnzVgbhR20MyyIqIdfpECJRZoYDMg" alt="NOODLE cafe interior with warm terracotta counter" class="w-full h-52 object-cover">
         </div>
 
         <!-- Reviews Grid -->
-        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <div class="story-reviews grid grid-cols-2 gap-gutter-md items-stretch">
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-sm h-full">
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center text-brand-orange" aria-label="5 out of 5 stars">
@@ -473,7 +492,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- 10% Discount Signup -->
-        <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+        <div class="story-newsletter flex flex-col gap-gutter-sm pt-gutter-sm">
           <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-brand-orange leading-tight">
             LEAVE YOUR CONTACTS &amp; GET 10% OFF
           </h3>

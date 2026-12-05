@@ -472,6 +472,41 @@ export function RestaurantScreen({
         return;
       }
 
+      const islandToggle = target.closest<HTMLButtonElement>(
+        "#dock-cart-toggle",
+      );
+      if (islandToggle && screenRef.current?.contains(islandToggle)) {
+        const island = screenRef.current.querySelector<HTMLElement>(
+          "#category-order-island",
+        );
+        if (island) {
+          const collapsed = island.classList.toggle("is-collapsed");
+          islandToggle.setAttribute("aria-expanded", String(!collapsed));
+          islandToggle.setAttribute(
+            "aria-label",
+            collapsed ? "Expand checkout list" : "Minimize checkout list",
+          );
+          const icon = islandToggle.querySelector<HTMLElement>(
+            "span",
+          );
+          if (icon) {
+            icon.textContent = collapsed ? "↑" : "↓";
+          }
+          const items = island.querySelector<HTMLElement>(
+            ".order-checkout-island__items",
+          );
+          const checkoutLink = island.querySelector<HTMLAnchorElement>(
+            "#dock-cart-link",
+          );
+          items?.setAttribute("aria-hidden", String(collapsed));
+          if (checkoutLink) {
+            checkoutLink.setAttribute("aria-hidden", String(collapsed));
+            checkoutLink.tabIndex = collapsed ? -1 : 0;
+          }
+        }
+        return;
+      }
+
       const link = target.closest<HTMLAnchorElement>('a[href^="#"]');
       if (!link || !screenRef.current?.contains(link)) return;
 

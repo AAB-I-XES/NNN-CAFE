@@ -271,7 +271,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div id="category-order-island" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30">
       <div class="order-checkout-island__heading">
         <span>YOUR ORDER</span>
-        <span id="dock-cart-count">0 items</span>
+        <div class="order-checkout-island__actions">
+          <span id="dock-cart-count">0 items</span>
+          <button id="dock-cart-toggle" type="button" aria-label="Minimize checkout list" aria-expanded="true">
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
       </div>
       <div id="dock-cart-items" class="order-checkout-island__items" aria-live="polite">
         <p>Your cart is empty.</p>

@@ -1513,3 +1513,119 @@ body {
     transition: none;
   }
 }
+
+.restaurant-screen--hero-islands main#top > section:first-child {
+  height: 100svh;
+  min-height: 0;
+  grid-template-areas:
+    "title"
+    "model"
+    "tagline"
+    "cta";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-content: stretch;
+  row-gap: clamp(0.15rem, 1.1svh, 0.65rem);
+  padding: max(4.5rem, calc(env(safe-area-inset-top) + 4rem)) 1rem
+    max(1rem, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.restaurant-screen--hero-islands main#top > section:first-child > h1 {
+  font-size: clamp(4.25rem, 20vw, 8rem);
+  line-height: 0.82;
+}
+
+.restaurant-screen--hero-islands .hero-model-wrap {
+  width: min(100%, 28rem);
+  height: 100%;
+  max-height: min(42svh, 24rem);
+  min-height: 0;
+  margin: 0;
+  justify-self: center;
+  align-self: center;
+}
+
+.restaurant-screen--hero-islands main#top > section:first-child > .hero-tagline {
+  max-width: 24rem;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+}
+
+.restaurant-screen--hero-islands main#top > section:first-child > a {
+  margin-top: 0;
+}
+
+@media (min-width: 768px) {
+  .restaurant-screen--hero-islands main#top > section:first-child {
+    display: block;
+    padding: 5.5rem clamp(1.25rem, 4vw, 4rem) 2rem;
+    background:
+      linear-gradient(
+        115deg,
+        transparent 0 17%,
+        rgb(255 255 255 / 3%) 17% 25%,
+        transparent 25% 60%,
+        rgb(0 0 0 / 4%) 60% 68%,
+        transparent 68%
+      ),
+      radial-gradient(ellipse at 50% 72%, rgb(255 111 53 / 38%), transparent 48%),
+      var(--nnn-maroon);
+    text-align: left;
+  }
+
+  .restaurant-screen--hero-islands main#top > section:first-child > h1 {
+    position: absolute;
+    z-index: 0;
+    top: 48%;
+    left: 50%;
+    width: max-content;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    color: var(--nnn-paper);
+    font-size: clamp(12rem, 36vw, 38rem);
+    line-height: 0.76;
+    text-align: center;
+  }
+
+  .restaurant-screen--hero-islands .hero-model-wrap {
+    position: absolute;
+    z-index: 1;
+    top: 51%;
+    left: 50%;
+    width: min(86vw, 74rem);
+    height: min(70svh, 42rem);
+    max-height: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .restaurant-screen--hero-islands main#top > section:first-child > .hero-tagline {
+    position: absolute;
+    z-index: 2;
+    bottom: max(2rem, env(safe-area-inset-bottom));
+    left: clamp(1.25rem, 4vw, 4rem);
+    max-width: clamp(15rem, 27vw, 26rem);
+    font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+    text-align: left;
+  }
+
+  .restaurant-screen--hero-islands main#top > section:first-child > a {
+    position: absolute;
+    z-index: 2;
+    right: clamp(1.25rem, 4vw, 4rem);
+    bottom: max(2rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3.5rem;
+    padding: 0.8rem 1.25rem;
+    border-color: var(--nnn-paper);
+    background: var(--nnn-paper);
+    color: var(--nnn-maroon);
+  }
+
+  .restaurant-screen--hero-islands main#top > section:first-child > a:hover {
+    background: var(--nnn-gold);
+    color: var(--nnn-maroon);
+  }
+}

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Food Bowl Low Quality
+* source:	https://sketchfab.com/3d-models/food-bowl-low-quality-9fb729e22cfb4c489d0d2d50d76f9a89
+* author:	ElenaDePasion (https://sketchfab.com/ElenaDePasion)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Food Bowl Low Quality" (https://sketchfab.com/3d-models/food-bowl-low-quality-9fb729e22cfb4c489d0d2d50d76f9a89) by ElenaDePasion (https://sketchfab.com/ElenaDePasion) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

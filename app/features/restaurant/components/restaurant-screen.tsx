@@ -622,6 +622,7 @@ export function RestaurantScreen({
     }
     const tagline = heroSection.querySelector<HTMLElement>(".hero-tagline");
     const menuLink = heroSection.querySelector<HTMLElement>(":scope > a");
+    const modelWrap = heroSection.querySelector<HTMLElement>(".hero-model-wrap");
 
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -634,6 +635,7 @@ export function RestaurantScreen({
           duration: 0.72,
           ease: "power4.inOut",
         })
+        .addLabel("hero-reveal", "-=0.1")
         .fromTo(
           letters,
           { yPercent: 120, opacity: 0, rotateX: -45 },
@@ -645,8 +647,17 @@ export function RestaurantScreen({
             stagger: 0.08,
             ease: "power4.out",
           },
-          "-=0.1",
+          "hero-reveal",
         );
+
+      if (modelWrap) {
+        timeline.fromTo(
+          modelWrap,
+          { y: 160, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 1.15, ease: "power4.out" },
+          "hero-reveal+=0.1",
+        );
+      }
 
       if (tagline) {
         timeline.fromTo(
@@ -753,7 +764,7 @@ export function RestaurantScreen({
               </nav>
               <div
                 className="hero-model-wrap"
-                aria-label="Interactive 3D noodle bowl with floating dumpling, chili, mini bowl, noodle nest, spring roll, and mushroom."
+                aria-label="Interactive 3D bowl with floating dumpling, ketchup bottle, donut, noodle nest, spring roll, and mushroom."
               >
                 <span className="hero-model-hint" aria-hidden="true">
                   <span className="hero-model-hint-desktop">
@@ -764,10 +775,12 @@ export function RestaurantScreen({
                   </span>
                 </span>
                 <ModelViewer
-                  url="/models/noodle-bowl.glb"
+                  url="/THIRD/BOWL/scene.gltf"
+                  focusName="Object_4"
                   width={400}
                   height={400}
                   environment="studio"
+                  intro="none"
                   autoRotate
                   autoRotateSpeed={0.42}
                   autoRotateDelay={0.7}

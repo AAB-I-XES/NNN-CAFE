@@ -32,52 +32,56 @@ const measured = new WeakMap();
 const announced = new WeakSet();
 const decorationPaths = [
   {
-    position: [-1.28, 0.78, 0.25],
-    drift: [-0.46, 0.32, 0.14],
+    position: [-1.42, 0.92, 0.68],
+    drift: [-0.32, 0.2, 0.08],
     rotation: [0.1, 0.2, -0.15],
-    turn: [0.45, 0.55, -0.8],
+    turn: [0.34, 0.42, -0.52],
     scale: 0.12,
   },
   {
-    position: [1.32, 0.5, 0.32],
-    drift: [0.52, 0.24, -0.12],
+    position: [1.52, 0.34, -0.3],
+    drift: [0.34, 0.18, -0.18],
     rotation: [0, 0.1, 0.2],
-    turn: [-0.35, -0.7, 0.65],
+    turn: [-0.28, -0.48, 0.46],
     scale: -0.06,
   },
   {
-    position: [-1.3, -0.72, 0.3],
-    drift: [-0.38, -0.34, -0.08],
+    position: [-1.1, -0.98, -0.48],
+    drift: [-0.24, -0.28, -0.12],
     rotation: [0.1, -0.2, 0.1],
-    turn: [0.55, 0.35, 0.45],
+    turn: [0.42, 0.28, 0.35],
     scale: 0.08,
   },
   {
-    position: [1.3, -0.72, 0.35],
-    drift: [0.43, -0.3, 0.16],
+    position: [0.9, -1.32, 0.56],
+    drift: [0.28, -0.2, 0.12],
     rotation: [0.2, 0.3, -0.2],
-    turn: [-0.5, 0.6, -0.35],
+    turn: [-0.38, 0.44, -0.28],
     scale: 0.14,
   },
   {
-    position: [0, 1.24, 0.35],
-    drift: [0.12, 0.24, -0.12],
+    position: [0.28, 1.56, -0.52],
+    drift: [0.08, 0.28, -0.16],
     rotation: [0.1, -0.2, 0.35],
-    turn: [0.35, 0.5, -0.45],
+    turn: [0.26, 0.36, -0.34],
     scale: 0.16,
   },
   {
-    position: [0.08, -1.22, 0.35],
-    drift: [-0.12, -0.24, 0.1],
+    position: [1.68, -0.48, -0.66],
+    drift: [0.18, -0.12, 0.2],
     rotation: [-0.1, 0.2, -0.25],
-    turn: [-0.3, -0.45, 0.4],
+    turn: [-0.22, -0.34, 0.3],
     scale: 0.16,
   },
 ];
 
-const measure = (object) => {
+const measure = (object, focusName) => {
   if (measured.has(object)) return measured.get(object);
-  const box = new THREE.Box3().setFromObject(object);
+  const focus = focusName ? object.getObjectByName(focusName) : object;
+  if (!focus) {
+    throw new Error(`Could not find the 3D model focus object "${focusName}".`);
+  }
+  const box = new THREE.Box3().setFromObject(focus);
   const extent = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const scale = 2 / Math.max(extent.x, extent.y, extent.z, 0.0001);
@@ -128,50 +132,6 @@ const Dumpling = () => (
       >
         <sphereGeometry args={[0.5, 10, 8]} />
         <meshStandardMaterial color="#e8c99a" roughness={0.82} />
-      </mesh>
-    ))}
-  </group>
-);
-
-const Chili = () => (
-  <group scale={0.6} rotation={[0, 0, -0.45]}>
-    <mesh castShadow>
-      <capsuleGeometry args={[0.16, 0.9, 6, 12]} />
-      <meshStandardMaterial color="#e84632" roughness={0.4} />
-    </mesh>
-    <mesh position={[0, 0.62, 0]} rotation={[0, 0, 0.4]}>
-      <coneGeometry args={[0.09, 0.3, 8]} />
-      <meshStandardMaterial color="#547b38" roughness={0.62} />
-    </mesh>
-  </group>
-);
-
-const TinyBowl = () => (
-  <group scale={0.58}>
-    <mesh position={[0, -0.06, 0]} castShadow>
-      <cylinderGeometry args={[0.32, 0.22, 0.25, 24, 1, true]} />
-      <meshStandardMaterial
-        color="#f4e3c8"
-        roughness={0.48}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
-    <mesh position={[0, 0.08, 0]}>
-      <torusGeometry args={[0.31, 0.035, 8, 24]} />
-      <meshStandardMaterial color="#f8efdF" roughness={0.4} />
-    </mesh>
-    <mesh position={[0, 0.08, 0]} scale={[1, 0.22, 1]}>
-      <sphereGeometry args={[0.26, 18, 12]} />
-      <meshStandardMaterial color="#df8c37" roughness={0.56} />
-    </mesh>
-    {[0, 1, 2].map((index) => (
-      <mesh
-        key={index}
-        position={[-0.1 + index * 0.1, 0.14, 0.03]}
-        rotation={[0.3, index * 0.7, 0.4]}
-      >
-        <torusGeometry args={[0.08, 0.018, 6, 12]} />
-        <meshStandardMaterial color="#f5d17c" roughness={0.68} />
       </mesh>
     ))}
   </group>
@@ -233,6 +193,26 @@ const Model = ({ url, children }) => {
   return <GltfModel url={url}>{children}</GltfModel>;
 };
 
+const ModelDecoration = ({ url, scale }) => (
+  <Model url={url}>
+    {(object) => {
+      const bounds = measure(object);
+      return (
+        <group
+          scale={bounds.scale * scale}
+          position={[
+            -bounds.center.x * bounds.scale * scale,
+            -bounds.center.y * bounds.scale * scale,
+            -bounds.center.z * bounds.scale * scale,
+          ]}
+        >
+          <primitive object={object} />
+        </group>
+      );
+    }}
+  </Model>
+);
+
 const Exposure = ({ value }) => {
   const gl = useThree((state) => state.gl);
   const invalidate = useThree((state) => state.invalidate);
@@ -276,6 +256,7 @@ const Lighting = ({ environment, intensity }) => {
 
 const Stage = ({
   object,
+  focusName,
   settingsRef,
   visibleRef,
   scrollProgressRef,
@@ -288,7 +269,7 @@ const Stage = ({
   const tiltRef = useRef(null);
   const spinRef = useRef(null);
   const decorationsRef = useRef(null);
-  const bounds = useMemo(() => measure(object), [object]);
+  const bounds = useMemo(() => measure(object, focusName), [object, focusName]);
   const motionRef = useRef(null);
 
   if (!motionRef.current) {
@@ -587,27 +568,31 @@ const Stage = ({
         ? 0
         : Math.sin(phase) *
           settings.float *
-          (desktopScrollOnly ? 0.34 : 0.12);
+          (desktopScrollOnly ? 0.48 : 0.28);
       const pointerReach = desktopScrollOnly ? 0.08 + index * 0.018 : 0;
-      const sway = desktopScrollOnly && !reduce
-        ? Math.cos(phase * 0.7) * (0.08 + index * 0.012)
+      const sway = !reduce
+        ? Math.cos(phase * 0.7) *
+          (desktopScrollOnly ? 0.2 + index * 0.018 : 0.12 + index * 0.012)
         : 0;
-      const independentSpin = desktopScrollOnly && !reduce
-        ? motion.clock * (index % 2 === 0 ? 0.52 : -0.61)
+      const independentSpin = !reduce
+        ? motion.clock * (index % 2 === 0 ? 0.28 : -0.34)
         : 0;
-      const wobble = desktopScrollOnly && !reduce
-        ? Math.sin(phase * 0.8) * (0.12 + index * 0.025)
+      const wobble = !reduce
+        ? Math.sin(phase * 0.8) * (0.16 + index * 0.025)
         : 0;
       decoration.position.set(
         path.position[0] +
           path.drift[0] * scrollProgress +
+          Math.sin(phase * 0.63) * (desktopScrollOnly ? 0.12 : 0.08) +
           motion.pointerX * pointerReach,
         path.position[1] +
           path.drift[1] * scrollProgress +
           bob +
           sway +
           motion.pointerY * pointerReach,
-        path.position[2] + path.drift[2] * scrollProgress,
+        path.position[2] +
+          path.drift[2] * scrollProgress +
+          Math.cos(phase * 0.51) * 0.1,
       );
       decoration.rotation.set(
         path.rotation[0] + path.turn[0] * scrollProgress + wobble,
@@ -650,11 +635,7 @@ const Stage = ({
       0,
       "YXZ",
     );
-    if (desktopScrollOnly) {
-      decorations.rotation.set(0, 0, 0);
-    } else {
-      decorations.rotation.copy(spinGroup.rotation);
-    }
+    decorations.rotation.set(0, 0, 0);
 
     const settling =
       motion.intro < 1 ||
@@ -693,10 +674,16 @@ const Stage = ({
                 <Dumpling />
               </group>
               <group>
-                <Chili />
+                <ModelDecoration
+                  url="/THIRD/Ketchup%20Bottle%20by%20Quaternius%20-%207jYoKP9lKw.glb"
+                  scale={0.4}
+                />
               </group>
               <group>
-                <TinyBowl />
+                <ModelDecoration
+                  url="/THIRD/Donut%20by%20Quaternius%20-%20UQRRrsP3wj.glb"
+                  scale={0.38}
+                />
               </group>
               <group>
                 <NoodleNest />
@@ -728,6 +715,7 @@ const Stage = ({
 
 const ModelViewer = ({
   url,
+  focusName,
   width = 400,
   height = 400,
   environment = "studio",
@@ -900,6 +888,7 @@ const ModelViewer = ({
               {(object) => (
                 <Stage
                   object={object}
+                  focusName={focusName}
                   settingsRef={settingsRef}
                   visibleRef={visibleRef}
                   scrollProgressRef={scrollProgressRef}

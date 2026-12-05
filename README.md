@@ -29,3 +29,9 @@ provider before enabling live checkout.
 - `app/lib/supabase`: typed browser/server Supabase clients
 - `proxy.ts`: refreshes Supabase auth cookies on auth/account routes
 - `supabase/migrations`: database schema and RLS policies
+
+## 3D model attribution
+
+This work is based on "Food Bowl Low Quality"
+(https://sketchfab.com/3d-models/food-bowl-low-quality-9fb729e22cfb4c489d0d2d50d76f9a89)
+by ElenaDePasion licensed under CC-BY-4.0.

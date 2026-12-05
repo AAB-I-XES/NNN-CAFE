@@ -750,7 +750,7 @@ export function RestaurantScreen({
                   autoRotate
                   autoRotateSpeed={0.18}
                   float={0.28}
-                  fit={0.82}
+                  fit={0.95}
                   hoverTilt={0.12}
                   startAngle={-5}
                   tilt={10}

@@ -59,6 +59,8 @@ function splitHeadingIntoLetters(heading: HTMLElement) {
   heading.setAttribute("aria-label", text);
 
   const masks = Array.from(text, (character) => {
+    const arc = document.createElement("span");
+    arc.className = "hero-letter-arc";
     const mask = document.createElement("span");
     mask.className = "hero-letter-mask";
     mask.setAttribute("aria-hidden", "true");
@@ -66,12 +68,13 @@ function splitHeadingIntoLetters(heading: HTMLElement) {
     letter.className = "hero-letter";
     letter.textContent = character;
     mask.appendChild(letter);
-    return mask;
+    arc.appendChild(mask);
+    return arc;
   });
 
   heading.replaceChildren(...masks);
   return masks
-    .map((mask) => mask.firstElementChild)
+    .map((arc) => arc.querySelector(".hero-letter"))
     .filter((letter): letter is Element => letter !== null);
 }
 
@@ -442,6 +445,8 @@ export function RestaurantScreen({
       "main#top > section:first-child",
     );
     if (isHomePage && hero) {
+      const heading = hero.querySelector<HTMLElement>("h1");
+      if (heading) splitHeadingIntoLetters(heading);
       setHeroSection(hero);
     }
 
@@ -598,18 +603,26 @@ export function RestaurantScreen({
       return undefined;
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIntroVisible(false);
-      return undefined;
-    }
-
     const heading = heroSection.querySelector<HTMLElement>("h1");
     if (!heading) {
       console.error("Could not find the hero heading for the intro animation.");
       setIntroVisible(false);
       return undefined;
     }
-    const letters = splitHeadingIntoLetters(heading);
+    const letters = Array.from(
+      heading.querySelectorAll<HTMLElement>(".hero-letter"),
+    );
+    if (!letters.length) {
+      console.error("Could not find the hero letters for the intro animation.");
+      setIntroVisible(false);
+      return undefined;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIntroVisible(false);
+      return undefined;
+    }
+
     const tagline = heroSection.querySelector<HTMLElement>(".hero-tagline");
     const menuLink = heroSection.querySelector<HTMLElement>(":scope > a");
 

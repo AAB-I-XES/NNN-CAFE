@@ -179,6 +179,12 @@ body {
   background: #f2540a;
 }
 
+.hero-letter-arc {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  vertical-align: bottom;
+}
+
 .hero-letter-mask {
   display: inline-block;
   overflow: hidden;
@@ -190,6 +196,18 @@ body {
 .hero-letter {
   display: inline-block;
   transform-origin: 50% 100%;
+}
+
+.restaurant-screen--hero-islands h1 .hero-letter-arc:first-child {
+  transform: translateY(0.1em) rotate(-8deg);
+}
+
+.restaurant-screen--hero-islands h1 .hero-letter-arc:nth-child(2) {
+  transform: translateY(-0.035em);
+}
+
+.restaurant-screen--hero-islands h1 .hero-letter-arc:last-child {
+  transform: translateY(0.1em) rotate(8deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,15 +2,15 @@
 2:"/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-b:"/_next/static/chunks/34zamsrj8fpt0.js"
+b:"/_next/static/chunks/2eor3-cgyg-up.js"
 c:"RestaurantScreen"
 d:I[41273,["$2","$b"],"$c"]
-12:"ViewportBoundary"
-13:I[97367,["$2"],"$12"]
-14:"MetadataBoundary"
-15:I[97367,["$2"],"$14"]
-16:"$Sreact.suspense"
-:HL["/_next/static/chunks/33xzcj6senxhh.css","style"]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+:HL["/_next/static/chunks/2uqxt6a92fusn.css","style"]
 6:X
 9:X
 9:C
@@ -141,17 +141,19 @@ e:T238e,
   </div>
 
 
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{"markup":"$e"}],["$Lf"],"$L10"]}],"p":"$@11","v":null,"s":"$6"}}]]
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{"markup":"$e"}],["$Lf","$L10"],"$L11"]}],"p":"$@12","v":null,"s":"$6"}}]]
 7:[["children",{"s":"checkout","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/33xzcj6senxhh.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NNN Restaurant"}],["$","meta","1",{"name":"description","content":"Street-crafted noodles and comfort food."}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$6"}},"u":"$@18","b":"_HAQKQjL4H3HwyyJ4NMbF"}
-19:I[97367,["$2"],"OutletBoundary"]
-f:["$","script","script-0",{"src":"/_next/static/chunks/34zamsrj8fpt0.js","async":true}]
-10:["$","$L19",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2uqxt6a92fusn.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"NNN Restaurant"}],["$","meta","1",{"name":"description","content":"Street-crafted noodles and comfort food."}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$6"}},"u":"$@19","b":"W79J3-B0xj4tIuVJzjzlC"}
+1a:I[97367,["$2"],"OutletBoundary"]
+:HL["/_next/static/chunks/1pbuz-63fb-7-.css","style"]
+f:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1pbuz-63fb-7-.css","precedence":"next"}]
+10:["$","script","script-0",{"src":"/_next/static/chunks/2eor3-cgyg-up.js","async":true}]
+11:["$","$L1a",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]
 6:300
-1a:null
-18:true
+1b:null
+19:true
 6:C
 8:"$undefined"
 5:"$undefined"
-17:"$undefined"
-11:"$undefined"
+18:"$undefined"
+12:"$undefined"

@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { menuSections, type MenuItem } from "../../menu/menu-data";
+
+const ModelViewer = dynamic(() => import("./model-viewer"), { ssr: false });
 
 type HtmlScreenProps = {
   markup: string;
@@ -19,6 +23,34 @@ declare global {
 type CartItem = { name: string; price: number; quantity: number };
 const CART_STORAGE_KEY = "nnn-restaurant-cart";
 const formatRupees = (amount: number) => `₹${amount.toFixed(2)}`;
+const iconFallbacks: Record<string, string> = {
+  account_balance_wallet: "▣",
+  arrow_back: "←",
+  arrow_downward: "↓",
+  arrow_forward: "→",
+  check: "✓",
+  credit_card: "▤",
+  eco: "✿",
+  expand_more: "⌄",
+  favorite_border: "♡",
+  local_fire_department: "♨",
+  lock: "▣",
+  menu: "≡",
+  ramen_dining: "◉",
+  shopping_bag: "▱",
+  skillet: "◉",
+  star: "★",
+  two_wheeler: "↗",
+};
+
+function replaceIconLigatures(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>(".material-symbols-outlined").forEach((icon) => {
+    const fallback = iconFallbacks[icon.textContent?.trim() ?? ""];
+    if (!fallback) return;
+    icon.textContent = fallback;
+    icon.classList.add("symbol-fallback");
+  });
+}
 
 function readCart(): CartItem[] {
   const saved = window.localStorage.getItem(CART_STORAGE_KEY);
@@ -205,6 +237,7 @@ function updateFeaturedItems(root: HTMLElement) {
 
 export function RestaurantScreen({ markup }: HtmlScreenProps) {
   const screenRef = useRef<HTMLDivElement>(null);
+  const [heroSection, setHeroSection] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollToPlugin);
@@ -328,8 +361,18 @@ export function RestaurantScreen({ markup }: HtmlScreenProps) {
         renderMenu(menu, 0);
       }
     });
-    if (screenRef.current) updateFeaturedItems(screenRef.current);
+    if (screenRef.current) {
+      replaceIconLigatures(screenRef.current);
+      updateFeaturedItems(screenRef.current);
+    }
     updateCart();
+
+    const hero = screenRef.current?.querySelector<HTMLElement>(
+      "main#top > section:first-child",
+    );
+    if (window.location.pathname === "/" && hero) {
+      setHeroSection(hero);
+    }
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
@@ -389,10 +432,36 @@ export function RestaurantScreen({ markup }: HtmlScreenProps) {
   }, []);
 
   return (
-    <div
-      ref={screenRef}
-      className="restaurant-screen min-h-screen bg-light-surface text-light-on-surface font-body antialiased"
-      dangerouslySetInnerHTML={{ __html: markup }}
-    />
+    <>
+      <div
+        ref={screenRef}
+        className="restaurant-screen min-h-screen bg-light-surface text-light-on-surface font-body antialiased"
+        dangerouslySetInnerHTML={{ __html: markup }}
+      />
+      {heroSection
+        ? createPortal(
+            <div
+              className="hero-model-wrap"
+              aria-label="Floating 3D noodle bowl"
+            >
+              <ModelViewer
+                url="/models/noodle-bowl.glb"
+                width={400}
+                height={400}
+                environment="studio"
+                autoRotate
+                autoRotateSpeed={0.18}
+                float={0.28}
+                fit={0.92}
+                hoverTilt={0.12}
+                startAngle={-5}
+                tilt={10}
+                style={{ width: "100%", height: "100%" }}
+              />
+            </div>,
+            heroSection,
+          )
+        : null}
+    </>
   );
 }

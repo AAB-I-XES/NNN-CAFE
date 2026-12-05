@@ -288,6 +288,8 @@ const Stage = ({
       tiltGoalX: 0,
       tiltGoalY: 0,
       spinSpeed: 0,
+      scrollBoost: 0,
+      lastScrollProgress: null,
       idle: 0,
       dragging: false,
       intro: settings.intro === "none" ? 1 : 0,
@@ -488,6 +490,19 @@ const Stage = ({
     const scrollProgress = scrollProgressRef.current.progress;
     const reduce = settings.reducedMotion;
     const desktopScrollOnly = settings.scrollOnlyOnDesktop;
+    const scrollDelta =
+      motion.lastScrollProgress === null
+        ? 0
+        : Math.abs(scrollProgress - motion.lastScrollProgress);
+    motion.lastScrollProgress = scrollProgress;
+    const scrollRate = scrollDelta / Math.max(dt, 0.001);
+    const scrollBoostTarget =
+      desktopScrollOnly && !reduce
+        ? THREE.MathUtils.clamp(scrollRate * 0.75, 0, 1.6)
+        : 0;
+    motion.scrollBoost +=
+      (scrollBoostTarget - motion.scrollBoost) *
+      (1 - Math.exp(-dt * (scrollBoostTarget > motion.scrollBoost ? 12 : 2)));
     if (motion.intro < 1) {
       motion.intro = reduce
         ? 1
@@ -524,12 +539,12 @@ const Stage = ({
 
     const spinning =
       settings.autoRotate &&
-      !desktopScrollOnly &&
       !reduce &&
       !motion.dragging &&
       motion.idle > settings.autoRotateDelay;
     motion.spinSpeed +=
-      ((spinning ? settings.autoRotateSpeed : 0) - motion.spinSpeed) *
+      ((spinning ? settings.autoRotateSpeed + motion.scrollBoost : 0) -
+        motion.spinSpeed) *
       (1 - Math.exp(-dt * 2));
     motion.yaw += motion.spinSpeed * dt;
 
@@ -629,9 +644,7 @@ const Stage = ({
     );
     spinGroup.rotation.set(
       desktopScrollOnly ? toRadians(settings.tilt) : motion.pitch,
-      desktopScrollOnly
-        ? toRadians(settings.startAngle) + scrollProgress * Math.PI * 2
-        : motion.yaw + twist,
+      motion.yaw + twist,
       0,
       "YXZ",
     );
@@ -647,7 +660,8 @@ const Stage = ({
         Math.abs(motion.tiltGoalY - motion.tiltY) >
         0.0005 ||
       motion.spinSpeed > 0.0005 ||
-      (settings.autoRotate && !desktopScrollOnly && !reduce) ||
+      (settings.autoRotate && !reduce) ||
+      motion.scrollBoost > 0.01 ||
       (settings.float > 0 && !reduce);
     if (settling && visibleRef.current) invalidate();
   });
